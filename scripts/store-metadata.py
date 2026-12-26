@@ -61,6 +61,10 @@ def main():
         for group in listing('/v1/apps/'+APP+'/betaGroups?limit=200'):
             if group['attributes'].get('isInternalGroup'):
                 print('Internal group automatic distribution',group['attributes'].get('hasAccessToAllBuilds'),flush=True)
+        loc=json.loads(Path('marketing/store-metadata-verification.json').read_text())['verified_localizations'][0]
+        print('creative placements',[(x['id'],x['attributes'],x.get('relationships',{}).get('image',{}).get('data')) for x in listing('/v1/appStoreVersionLocalizations/'+loc['version_localization_id']+'/placements?include=image&filter[placementType]=PRODUCT_PAGE_HEADER_ASSET,APP_STORE_SEARCH_RESULTS_ASSET')])
+        for sid in ('6818996322','6818996808'):
+            print('Pro locales',sid,[(x['attributes']['locale'],x['attributes']['name']) for x in listing('/v1/subscriptions/'+sid+'/subscriptionLocalizations?limit=200')])
         return
     if args.mode=='inspect-subscriptions':
         report={'app_id':APP,'notifications':{k:app['attributes'].get(k) for k in ['subscriptionStatusUrl','subscriptionStatusUrlVersion','subscriptionStatusUrlForSandbox','subscriptionStatusUrlVersionForSandbox']},'subscriptions':[]}
