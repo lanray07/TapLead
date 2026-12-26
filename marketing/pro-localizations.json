@@ -1,0 +1,222 @@
+{
+  "ar": {
+    "monthly": "TapLead Pro شهريا",
+    "yearly": "TapLead Pro سنوي",
+    "description": "الملاحظات الصوتية وموضوعات البطاقة المتقدمة"
+  },
+  "bn": {
+    "monthly": "TapLead Pro মাসিক",
+    "yearly": "TapLead Pro বার্ষিক",
+    "description": "ভয়েস নোট এবং উন্নত কার্ড থিম"
+  },
+  "ca": {
+    "monthly": "TapLead Pro Mensual",
+    "yearly": "TapLead Pro Anual",
+    "description": "Notes de veu i temes de targetes avançats"
+  },
+  "cs": {
+    "monthly": "TapLead Pro Měsíční",
+    "yearly": "TapLead Pro Roční",
+    "description": "Hlasové poznámky a pokročilé motivy karet"
+  },
+  "da": {
+    "monthly": "TapLead Pro Månedligt",
+    "yearly": "TapLead Pro Årlig",
+    "description": "Stemmenoter, avanceret kortdesign og aktivitetsindsigt."
+  },
+  "de": {
+    "monthly": "TapLead Pro Monatlich",
+    "yearly": "TapLead Pro Jährlich",
+    "description": "Sprachnotizen und erweiterte Kartenthemen"
+  },
+  "el": {
+    "monthly": "TapLead Pro Μηνιαία",
+    "yearly": "TapLead Pro Ετήσιο",
+    "description": "Φωνητικές σημειώσεις και προηγμένα θέματα καρτών"
+  },
+  "en": {
+    "monthly": "TapLead Pro Monthly",
+    "yearly": "TapLead Pro Annual",
+    "description": "Voice notes and advanced card themes"
+  },
+  "es": {
+    "monthly": "TapLead Pro Mensual",
+    "yearly": "TapLead Pro Anual",
+    "description": "Notas de voz y temas de cartas avanzados"
+  },
+  "fi": {
+    "monthly": "TapLead Pro Kuukausittain",
+    "yearly": "TapLead Pro Vuosittainen",
+    "description": "Äänimuistiinpanot ja edistyneet korttiteemat"
+  },
+  "fr": {
+    "monthly": "TapLead Pro Mensuel",
+    "yearly": "TapLead Pro Annuel",
+    "description": "Notes vocales et thèmes de cartes avancés"
+  },
+  "gu": {
+    "monthly": "TapLead Pro માસિક",
+    "yearly": "TapLead Pro વાર્ષિક",
+    "description": "વૉઇસ નોંધો અને અદ્યતન કાર્ડ થીમ્સ"
+  },
+  "he": {
+    "monthly": "TapLead Pro חודשי",
+    "yearly": "TapLead Pro שנתי",
+    "description": "הערות קוליות, עיצובי כרטיסים מתקדמים ותובנות פעילות."
+  },
+  "hi": {
+    "monthly": "TapLead Pro मासिक",
+    "yearly": "TapLead Pro वार्षिक",
+    "description": "वॉयस नोट्स, उन्नत कार्ड डिज़ाइन और गतिविधि अंतर्दृष्टि।"
+  },
+  "hr": {
+    "monthly": "TapLead Pro Mjesečno",
+    "yearly": "TapLead Pro Godišnji",
+    "description": "Glasovne bilješke i napredne teme kartica"
+  },
+  "hu": {
+    "monthly": "TapLead Pro Havonta",
+    "yearly": "TapLead Pro Éves",
+    "description": "Hangjegyzetek és speciális kártyatémák"
+  },
+  "id": {
+    "monthly": "TapLead Pro Bulanan",
+    "yearly": "TapLead Pro Tahunan",
+    "description": "Catatan suara dan tema kartu tingkat lanjut"
+  },
+  "it": {
+    "monthly": "TapLead Pro Mensile",
+    "yearly": "TapLead Pro Annuale",
+    "description": "Note vocali e temi avanzati delle carte"
+  },
+  "ja": {
+    "monthly": "TapLead Pro 毎月",
+    "yearly": "TapLead Pro 毎年恒例",
+    "description": "音声メモ、高度なカードデザイン、アクティビティの洞察。"
+  },
+  "kn": {
+    "monthly": "TapLead Pro ಮಾಸಿಕ",
+    "yearly": "TapLead Pro ವಾರ್ಷಿಕ",
+    "description": "ಧ್ವನಿ ಟಿಪ್ಪಣಿಗಳು ಮತ್ತು ಸುಧಾರಿತ ಕಾರ್ಡ್ ಥೀಮ್‌ಗಳು"
+  },
+  "ko": {
+    "monthly": "TapLead Pro 월간",
+    "yearly": "TapLead Pro 연간",
+    "description": "음성 메모, 고급 카드 디자인 및 활동 통찰력."
+  },
+  "ml": {
+    "monthly": "TapLead Pro പ്രതിമാസ",
+    "yearly": "TapLead Pro വാർഷികം",
+    "description": "വോയ്സ് നോട്ടുകളും വിപുലമായ കാർഡ് തീമുകളും"
+  },
+  "mr": {
+    "monthly": "TapLead Pro मासिक",
+    "yearly": "TapLead Pro वार्षिक",
+    "description": "व्हॉइस नोट्स आणि प्रगत कार्ड थीम"
+  },
+  "ms": {
+    "monthly": "TapLead Pro Bulanan",
+    "yearly": "TapLead Pro tahunan",
+    "description": "Nota suara dan tema kad lanjutan"
+  },
+  "nl": {
+    "monthly": "TapLead Pro Maandelijks",
+    "yearly": "TapLead Pro Jaarlijks",
+    "description": "Spraaknotities en geavanceerde kaartthema's"
+  },
+  "no": {
+    "monthly": "TapLead Pro Månedlig",
+    "yearly": "TapLead Pro Årlig",
+    "description": "Talenotater, avansert kortdesign og aktivitetsinnsikt."
+  },
+  "or": {
+    "monthly": "TapLead Pro ମାସିକ",
+    "yearly": "TapLead Pro ବାର୍ଷିକ",
+    "description": "ଭଏସ୍ ନୋଟ୍ ଏବଂ ଉନ୍ନତ କାର୍ଡ ଥିମ୍"
+  },
+  "pa": {
+    "monthly": "TapLead Pro ਮਹੀਨਾਵਾਰ",
+    "yearly": "TapLead Pro ਸਾਲਾਨਾ",
+    "description": "ਵੌਇਸ ਨੋਟਸ, ਉੱਨਤ ਕਾਰਡ ਡਿਜ਼ਾਈਨ ਅਤੇ ਗਤੀਵਿਧੀ ਦੀ ਸੂਝ।"
+  },
+  "pl": {
+    "monthly": "TapLead Pro Miesięczny",
+    "yearly": "TapLead Pro Roczny",
+    "description": "Notatki głosowe i zaawansowane motywy kart"
+  },
+  "pt": {
+    "monthly": "TapLead Pro Mensal",
+    "yearly": "TapLead Pro Anual",
+    "description": "Notas de voz e temas avançados de cartões"
+  },
+  "ro": {
+    "monthly": "TapLead Pro Lunar",
+    "yearly": "TapLead Pro Anual",
+    "description": "Note vocale și teme avansate pentru carduri"
+  },
+  "ru": {
+    "monthly": "TapLead Pro Ежемесячно",
+    "yearly": "TapLead Pro Ежегодный",
+    "description": "Голосовые заметки и расширенные темы карточек"
+  },
+  "sk": {
+    "monthly": "TapLead Pro Mesačne",
+    "yearly": "TapLead Pro Ročný",
+    "description": "Hlasové poznámky a pokročilé motívy kariet"
+  },
+  "sl": {
+    "monthly": "TapLead Pro Mesečno",
+    "yearly": "TapLead Pro Letna",
+    "description": "Glasovne beležke in napredne teme kartic"
+  },
+  "sv": {
+    "monthly": "TapLead Pro Månadsvis",
+    "yearly": "TapLead Pro Årlig",
+    "description": "Röstanteckningar och avancerade kortteman"
+  },
+  "ta": {
+    "monthly": "TapLead Pro மாதாந்திர",
+    "yearly": "TapLead Pro ஆண்டு",
+    "description": "குரல் குறிப்புகள் மற்றும் மேம்பட்ட அட்டை தீம்கள்"
+  },
+  "te": {
+    "monthly": "TapLead Pro నెలవారీ",
+    "yearly": "TapLead Pro వార్షిక",
+    "description": "వాయిస్ నోట్స్ మరియు అధునాతన కార్డ్ థీమ్‌లు"
+  },
+  "th": {
+    "monthly": "TapLead Pro รายเดือน",
+    "yearly": "TapLead Pro ประจำปี",
+    "description": "บันทึกเสียงและธีมการ์ดขั้นสูง"
+  },
+  "tr": {
+    "monthly": "TapLead Pro Aylık",
+    "yearly": "TapLead Pro Yıllık",
+    "description": "Sesli notlar ve gelişmiş kart temaları"
+  },
+  "uk": {
+    "monthly": "TapLead Pro Щомісяця",
+    "yearly": "TapLead Pro Річний",
+    "description": "Голосові нотатки та розширені теми карток"
+  },
+  "ur": {
+    "monthly": "TapLead Pro ماہانہ",
+    "yearly": "TapLead Pro سالانہ",
+    "description": "صوتی نوٹ، جدید کارڈ ڈیزائن اور سرگرمی کی بصیرتیں۔"
+  },
+  "vi": {
+    "monthly": "TapLead Pro hàng tháng",
+    "yearly": "TapLead Pro hàng năm",
+    "description": "Ghi chú thoại và chủ đề thẻ nâng cao"
+  },
+  "zh-Hans": {
+    "monthly": "TapLead Pro 每月",
+    "yearly": "TapLead Pro 年度",
+    "description": "语音注释、高级卡片设计和活动见解。"
+  },
+  "zh-Hant": {
+    "monthly": "TapLead Pro 每月",
+    "yearly": "TapLead Pro 年度",
+    "description": "語音註釋、高級卡片設計和活動見解。"
+  }
+}

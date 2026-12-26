@@ -15,19 +15,14 @@ helper = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(helper)
 api = helper.api
 KIND = 'subscriptionAppStoreReviewScreenshots'
-FILE = Path('marketing/assets/pro-review-creator-native-build-1015.png')
+FILE = Path('marketing/assets/pro-plans-redesign.png')
 DATA = FILE.read_bytes()
-assert hashlib.sha256(DATA).hexdigest() == '692cfec1757248445943ff63914924a66539ac5960c7f33e56ccbe7ddc4252e2'
+assert hashlib.sha256(DATA).hexdigest() == 'f288351c6f5b9796054815bfb250b318b051e62dec64f4b6c2afc252476fe677'
 MD5 = hashlib.md5(DATA).hexdigest()
-OLD_MD5 = hashlib.md5(Path('marketing/assets/pro-review-current-configuration.png').read_bytes()).hexdigest()
-SHARED = (' Pro is enabled in build 1015. Open Settings, complete native Sign in with Apple, then open TapLead Pro. '
-          'Select the monthly or annual StoreKit product and complete the Apple purchase sheet. Restore purchases is on the same sheet. '
-          'Close and reopen the Pro sheet if it was opened before sign-in. Active verified access displays A verified Pro entitlement is active. '
-          'Both plans provide the same Pro tier: up to 20 published cards and 10,000 synced leads, advanced card themes, voice notes, branded QR exports and activity insights. '
-          'No storefront-specific purchase restriction is applied. The Paid Apps Agreement is active. Signed transactions and V2 server notifications are configured for Production and Sandbox. '
-          'On 10 October 2026 the developer reported successful TestFlight purchase, Pro unlock and restore on a physical iPhone. Renewal/expiration/refund notification acceptance was not separately confirmed. '
-          'The review screenshot is an unmodified native build-1015 simulator capture of the Creator card theme in labelled demo mode, illustrating an advanced appearance included in Pro. '
-          'It is not a purchase receipt or a screenshot of the physical-device test.')
+OLD_MD5 = hashlib.md5(Path('marketing/assets/pro-review-creator-native-build-1015.png').read_bytes()).hexdigest()
+SHARED = (' Open Settings → TapLead Pro. Scroll down to view Monthly and Annual. Select a plan, complete Sign in with Apple if prompted, then confirm the purchase in the Apple sheet. Restore purchases is available on the same paywall. '
+          'Both durations unlock advanced card themes, reviewed voice transcription, branded QR exports and activity insights. Meeting commitments can be recorded with typed notes for free. '
+          'The screenshot shows the shared paywall in an iPhone simulator with local StoreKit test prices. Actual prices depend on the storefront.')
 
 def picture(sub_id):
     record = api('/v1/subscriptions/' + sub_id + '/appStoreReviewScreenshot')['data']
@@ -90,3 +85,26 @@ for sub_id, product_id, prefix in [
     Path('artifacts/storefront').mkdir(parents=True, exist_ok=True)
     Path('artifacts/storefront/pro-review-verification.json').write_text(json.dumps(report, indent=2) + '\n')
     print('Saved and verified Pro review metadata:', product_id, flush=True)
+
+copy=json.loads(Path('marketing/pro-localizations.json').read_text())
+locales=json.loads(Path('marketing/store-metadata-verification.json').read_text())['verified_localizations']
+for sid,period in [('22439298','group'),('6818996322','monthly'),('6818996808','yearly')]:
+    parent='subscriptionGroup' if period=='group' else 'subscription'
+    kind=parent+'Localizations'
+    path='/v1/'+parent+'s/'+sid+'/'+kind+'?limit=200'
+    saved={x['attributes']['locale']:x for x in helper.listing(path)}
+    for row in locales:
+        key=row['copy_locale']
+        locale=row['locale']
+        lang=key if key.startswith('zh') else key.split('-')[0]
+        item=copy[lang]
+        attrs={'name':'TapLead Pro'} if period=='group' else {'name':item[period],'description':item['description']}
+        current=saved.get(locale)
+        if current and all(current['attributes'].get(k)==v for k,v in attrs.items()):continue
+        if not current:attrs['locale']=locale
+        result=helper.write(kind,attrs,current['id'] if current else None,(parent,parent+'s',sid))
+        assert all(result['attributes'].get(k)==v for k,v in attrs.items())
+        print('Localized',period,locale,flush=True)
+    actual=helper.listing(path)
+    assert {r['locale'] for r in locales} <= {x['attributes']['locale'] for x in actual}
+    print('Verified',period,len(actual),flush=True)
