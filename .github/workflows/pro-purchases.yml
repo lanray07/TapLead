@@ -23,17 +23,22 @@ on:
       - .github/workflows/pro-purchases.yml
 permissions:
   contents: read
+concurrency:
+  group: purchases-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 jobs:
   purchases:
-    runs-on: macos-latest
-    timeout-minutes: 30
+    runs-on: macos-15-intel
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
+    timeout-minutes: 65
     strategy:
       fail-fast: false
       matrix:
         device: [iPhone, iPad]
     steps:
       - uses: actions/checkout@v4
-      - run: brew install xcodegen
+      - run: bash scripts/ci-xcodegen.sh
       - name: Configure public API and select available device
         env:
           TAPLEAD_API_URL: ${{ vars.TAPLEAD_API_URL }}
@@ -50,6 +55,9 @@ jobs:
           PY
           python3 scripts/select-storekit-simulator.py >> "$GITHUB_ENV"
       - run: xcodegen generate
+      - name: Boot simulator before the test session
+        run: |
+          xcrun simctl bootstatus "$SIMULATOR_ID" -b
       - name: Test real StoreKit catalog with expired session and fresh guest UI
         run: |
           mkdir -p artifacts
@@ -58,6 +66,7 @@ jobs:
             -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
             -derivedDataPath DerivedData -parallel-testing-enabled NO \
             -only-testing:TapLeadNativeTests/PurchaseLoadingTests \
+            -only-testing:TapLeadUITests/CommitmentUITests \
             -only-testing:TapLeadUITests/ProPurchaseUITests \
             -resultBundlePath artifacts/Pro.xcresult CODE_SIGNING_ALLOWED=NO \
             test 2>&1 | tee artifacts/pro-tests.log

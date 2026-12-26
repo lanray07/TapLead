@@ -134,6 +134,8 @@ public struct Lead: Codable, Identifiable, Equatable, Sendable {
     }
 }
 public struct AppSnapshot: Codable, Sendable {
+    // Optional so existing snapshots decode without a migration or data loss.
+    public var commitments: [Commitment]?
     public var cards: [Card] = []
     public var leads: [Lead] = []
     public var pendingLeadIDs: [UUID] = []

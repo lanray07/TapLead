@@ -22,6 +22,7 @@ struct LeadEditor: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State var lead=Lead()
+    @State private var addingPromise = false
     @State private var saved=false
     @State private var voice=false
     @State private var introduction=false
@@ -34,6 +35,9 @@ struct LeadEditor: View {
                     Image(systemName:"checkmark.circle.fill").font(.system(size:48)).foregroundStyle(Palette.accent)
                     Text("A good start. What next?").font(.largeTitle.bold())
                     Text(verbatim:lead.name).font(.title3).foregroundStyle(.secondary)
+                    Button { addingPromise = true } label: { Label("Add commitment", systemImage: "checklist") }
+                        .buttonStyle(.borderedProminent)
+                        .sheet(isPresented: $addingPromise) { CommitmentEditor(leadID: lead.id) }
                     Button{introduction=true}label:{Label("Send introduction",systemImage:"envelope")}.frame(minHeight:44)
                     NavigationLink{LeadDetailView(leadID:lead.id)}label:{Label("Book follow-up",systemImage:"calendar")}.frame(minHeight:44)
                     NavigationLink{LeadDetailView(leadID:lead.id)}label:{Label("Add reminder",systemImage:"bell")}.frame(minHeight:44)
@@ -72,6 +76,17 @@ struct LeadDetailView: View {
             if let lead {
                 Form {
                     Section {HStack(spacing:16){Avatar(name:lead.name,size:64);VStack(alignment:.leading){Text(verbatim:lead.name).font(.title2.bold());Text(verbatim:lead.company).foregroundStyle(.secondary)}};if !lead.email.isEmpty{Text(verbatim:lead.email)};if !lead.phone.isEmpty{Text(verbatim:lead.phone)}}
+                    Section("Before your next conversation") {
+                        let open = CommitmentBrief.open(for: lead.id, in: store.commitments)
+                        ForEach(open.prefix(2)) { record in
+                            VStack(alignment: .leading, spacing: 5) {
+                                Text(verbatim: record.action).font(.headline)
+                                Text(LocalizedStringKey(record.owner == .me ? "I owe this" : "Waiting on them"))
+                                Text(record.due, format: .dateTime.day().month().hour().minute()).foregroundStyle(.secondary)
+                            }
+                        }
+                        NavigationLink { CommitmentsView(leadID: lead.id) } label: { Label("Commitments", systemImage: "checklist") }
+                    }
                     Section("Relationship") {Picker("Status",selection:Binding(get:{self.lead?.status ?? .new},set:{value in mutate{l in l.status=value;l.timeline.append(TimelineEntry(kind:"status",text:value.rawValue))}})){ForEach(LeadStatus.allCases,id:\.self){Text(LocalizedStringKey($0.rawValue)).tag($0)}};Text(verbatim:lead.context);if !lead.interest.isEmpty{Text(verbatim:lead.interest)}}
                     Section("Meeting memory") {TextField("Notes",text:Binding(get:{self.lead?.notes ?? ""},set:{text in mutate{$0.notes=text}}),axis:.vertical).lineLimit(4...10);Button{voice=true}label:{Label("Add voice note",systemImage:"mic.fill")};Button{ai=true}label:{Label("Smart Notes & Draft Follow-Up",systemImage:"sparkles")}}
                     Section("Your next move") {DatePicker("Follow-up date",selection:$reminderDate,in:Date()...,displayedComponents:[.date,.hourAndMinute]);Button("Today"){reminderDate=Date().addingTimeInterval(60)}.disabled(!Calendar.current.isDateInToday(Date().addingTimeInterval(60)));HStack{Button("Tomorrow"){reminderDate=Calendar.current.date(byAdding:.day,value:1,to:Date())!};Spacer();Button("3 days"){reminderDate=Calendar.current.date(byAdding:.day,value:3,to:Date())!};Spacer();Button("Next week"){reminderDate=Calendar.current.date(byAdding:.day,value:7,to:Date())!}};Button("Save follow-up & reminder"){Task{await schedule()}};if let date=lead.followUp{Text(date,format:.dateTime.day().month().hour().minute());Button("Mark follow-up complete"){mutate{$0.followUp=nil;$0.status = .active;$0.timeline.append(TimelineEntry(kind:"follow_up_completed",text:""))};NotificationService.cancel(leadID)}};if let card=usedCard{if let url=Validation.webURL(card.portfolio){ShareLink(item:url){Label("Share portfolio",systemImage:"square.and.arrow.up")}};if let url=Validation.webURL(card.booking){ShareLink(item:url){Label("Share booking link",systemImage:"calendar")}}}}
@@ -80,7 +95,7 @@ struct LeadDetailView: View {
                 }.navigationTitle(lead.name).navigationBarTitleDisplayMode(.inline)
             } else {ContentUnavailableView("Connection unavailable",systemImage:"person.crop.circle.badge.questionmark")}
         }.sheet(isPresented:$voice){VoiceNoteView{text in mutate{$0.notes += ($0.notes.isEmpty ? "":"\n")+text;$0.timeline.append(TimelineEntry(kind:"voice",text:text))}}}.sheet(isPresented:$ai){if let lead{AIView(lead:lead)}}
-        .confirmationDialog("Delete this connection and its notes?",isPresented:$deleting,titleVisibility:.visible){Button("Delete connection",role:.destructive){store.deleteLead(leadID);dismiss()}}
+        .confirmationDialog("Delete this connection, its notes and its commitments?",isPresented:$deleting,titleVisibility:.visible){Button("Delete connection",role:.destructive){store.deleteLead(leadID);dismiss()}}
     }
     func mutate(_ action:(inout Lead)->Void){guard var copy=lead else{return};action(&copy);store.saveLead(copy)}
     func schedule() async {
