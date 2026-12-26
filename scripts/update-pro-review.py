@@ -109,7 +109,7 @@ for sid,period in [('22439298','group'),('6818996322','monthly'),('6818996808','
         item=copy[lang]
         attrs={'name':'TapLead Pro'} if period=='group' else {'name':item[period],'description':item['description']}
         current=saved.get(locale)
-        if current and all(current['attributes'].get(k)==v for k,v in attrs.items()):continue
+        if current:continue
         if not current:attrs['locale']=locale
         try:
             result=helper.write(kind,attrs,current['id'] if current else None,(parent,parent+'s',sid))
