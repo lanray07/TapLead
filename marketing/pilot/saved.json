@@ -1,0 +1,144 @@
+{
+  "app_id": "6818982306",
+  "locales": [
+    {
+      "locale": "en-GB",
+      "copy_locale": "en-GB",
+      "sets": [
+        {
+          "id": "fee64fd1-1390-4102-87d1-def95706a167",
+          "display_type": "APP_IPHONE_DUO",
+          "screenshots": [
+            {
+              "id": "89400019-6716-89a2-803b-562e72f15187",
+              "file": "en-GB/duo-inner-01.jpg",
+              "checksum": "36e2b0195b3f7c4c3d28748802f91b55",
+              "delivery": {
+                "errors": [],
+                "warnings": null,
+                "state": "COMPLETE"
+              }
+            },
+            {
+              "id": "de800019-6716-89a2-8006-e9029744d001",
+              "file": "en-GB/duo-inner-02.jpg",
+              "checksum": "3a55f1432c1e6c19559041db4fdd5c3a",
+              "delivery": {
+                "errors": [],
+                "warnings": null,
+                "state": "COMPLETE"
+              }
+            },
+            {
+              "id": "8dc00019-6716-89a2-800e-75140ac575fd",
+              "file": "en-GB/duo-inner-03.jpg",
+              "checksum": "58dbb46ec5bbe2e6665a0d7d39eb2760",
+              "delivery": {
+                "errors": [],
+                "warnings": null,
+                "state": "COMPLETE"
+              }
+            },
+            {
+              "id": "84800019-6716-89a2-8006-4618539d7837",
+              "file": "en-GB/duo-inner-04.jpg",
+              "checksum": "5d0cc3b56e0671a9ada0e16d3a95ca43",
+              "delivery": {
+                "errors": [],
+                "warnings": null,
+                "state": "COMPLETE"
+              }
+            },
+            {
+              "id": "28c00019-6716-89a2-8021-db6c5cf546b1",
+              "file": "en-GB/duo-outer-01.jpg",
+              "checksum": "147ef91cf18c484829ab37d1b3923fbe",
+              "delivery": {
+                "errors": [],
+                "warnings": null,
+                "state": "COMPLETE"
+              }
+            },
+            {
+              "id": "88000019-6716-89a2-802f-31b93ceecc61",
+              "file": "en-GB/duo-outer-02.jpg",
+              "checksum": "2f68ef3f05090804ce73c1ea42ff9e76",
+              "delivery": {
+                "errors": [],
+                "warnings": null,
+                "state": "COMPLETE"
+              }
+            },
+            {
+              "id": "64c00019-6716-89a2-8032-c4f20290fb8d",
+              "file": "en-GB/duo-outer-03.jpg",
+              "checksum": "9f0de3c87bbd148760b829ad34ed7b27",
+              "delivery": {
+                "errors": [],
+                "warnings": null,
+                "state": "COMPLETE"
+              }
+            },
+            {
+              "id": "c6c00019-6716-89a2-8031-4bc63c726889",
+              "file": "en-GB/duo-outer-04.jpg",
+              "checksum": "c2f5668ed078b32677f13a0c4da315e9",
+              "delivery": {
+                "errors": [],
+                "warnings": null,
+                "state": "COMPLETE"
+              }
+            }
+          ]
+        },
+        {
+          "id": "36654e59-1562-4970-ad0d-0690e5c3c0de",
+          "display_type": "APP_IPHONE_61",
+          "screenshots": [
+            {
+              "id": "3bc00019-6716-89a2-8024-1a99f5375b3b",
+              "file": "en-GB/iphone-medium-01.jpg",
+              "checksum": "8af24ef2a4aea982fae0ddf7f4504ed3",
+              "delivery": {
+                "errors": [],
+                "warnings": null,
+                "state": "COMPLETE"
+              }
+            },
+            {
+              "id": "8f000019-6716-89a2-802d-9fd469eb3539",
+              "file": "en-GB/iphone-medium-02.jpg",
+              "checksum": "b2a3dc19a19f7e23a29b01a3d13963f3",
+              "delivery": {
+                "errors": [],
+                "warnings": null,
+                "state": "COMPLETE"
+              }
+            },
+            {
+              "id": "56800019-6716-89a2-8004-0d6aa6cd68fc",
+              "file": "en-GB/iphone-medium-03.jpg",
+              "checksum": "831de19d3a42aec10b195d8786945930",
+              "delivery": {
+                "errors": [],
+                "warnings": null,
+                "state": "COMPLETE"
+              }
+            },
+            {
+              "id": "b2800019-6716-89a2-8001-0ed8a781114f",
+              "file": "en-GB/iphone-medium-04.jpg",
+              "checksum": "796fd0447a002f8e2e394ac634fa3b9e",
+              "delivery": {
+                "errors": [],
+                "warnings": null,
+                "state": "COMPLETE"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

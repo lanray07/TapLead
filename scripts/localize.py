@@ -4,7 +4,7 @@ Never submits user content. No credentials are written into application resource
 import argparse, json, os, pathlib, re, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CATALOG = ROOT / 'iOS/TapLead/Resources/Localizable.xcstrings'
-LANGUAGES = ['en', 'ar', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'es', 'fi', 'fr', 'gu', 'he', 'hi', 'hr', 'hu', 'id', 'it', 'ja', 'kn', 'ko', 'ml', 'mr', 'ms', 'nl', 'no', 'or', 'pa', 'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant']
+LANGUAGES = ['en', 'ar', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'es', 'fi', 'fr', 'gu', 'he', 'hi', 'hr', 'hu', 'id', 'it', 'ja', 'kn', 'ko', 'ml', 'mr', 'ms', 'nl', 'nb', 'or', 'pa', 'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant']
 parser = argparse.ArgumentParser()
 parser.add_argument('--draft', choices=LANGUAGES[1:])
 parser.add_argument('--check', action='store_true')

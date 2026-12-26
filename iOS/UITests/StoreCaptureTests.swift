@@ -52,7 +52,7 @@ final class StoreCaptureTests: XCTestCase {
     func test22() { runLocale("mr", "mr_IN", "आज", "जोडण्या", "माझे कार्ड", "कार्ड संपादित करा", "रद्द करा") }
     func test23() { runLocale("ms", "ms_MY", "Hari ini", "Sambungan", "kad saya", "Edit kad", "Batal") }
     func test24() { runLocale("nl", "nl_NL", "Vandaag", "Contacten", "Mijn kaart", "Kaart bewerken", "Annuleren") }
-    func test25() { runLocale("no", "no_NO", "I dag", "Tilkoblinger", "Mitt kort", "Rediger kort", "Avbryt") }
+    func test25() { runLocale("nb", "nb_NO", "I dag", "Tilkoblinger", "Mitt kort", "Rediger kort", "Avbryt") }
     func test26() { runLocale("or", "or_IN", "ଆଜି", "ସଂଯୋଗଗୁଡ଼ିକ", "ମୋ କାର୍ଡ", "କାର୍ଡ ସଂପାଦନ କରନ୍ତୁ", "ବାତିଲ୍ କରନ୍ତୁ") }
     func test27() { runLocale("pa", "pa_IN", "ਅੱਜ", "ਕਨੈਕਸ਼ਨ", "ਮੇਰਾ ਕਾਰਡ", "ਕਾਰਡ ਦਾ ਸੰਪਾਦਨ ਕਰੋ", "ਰੱਦ ਕਰੋ") }
     func test28() { runLocale("pl", "pl_PL", "Dzisiaj", "Połączenia", "Moja karta", "Edytuj kartę", "Anuluj") }

@@ -149,7 +149,7 @@
     "Toon mijn opvolgingen in ${applicationName}",
     "Voeg een notitie toe in ${applicationName}"
   ],
-  "no": [
+  "nb": [
     "Åpne kortet mitt i ${applicationName}",
     "Vis QR-koden min i ${applicationName}",
     "Vis oppfølginger i ${applicationName}",

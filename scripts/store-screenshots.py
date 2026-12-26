@@ -13,6 +13,10 @@ placements={'APP_IPHONE_DUO':('duo-inner','duo-outer'),'APP_IPHONE_61':('iphone-
 failed_reservations={x['id']:x for x in json.loads(Path('marketing/pending-upload-reservations.json').read_text())}
 
 previous=json.loads(Path('marketing/store-screenshot-verification.json').read_text())
+pilot=Path('marketing/pilot/saved.json')
+if pilot.exists():
+    for row in json.loads(pilot.read_text())['locales']:
+        if row['copy_locale']=='en-GB':previous['locales'].append(row)
 prior={(row['copy_locale'],group['display_type']):{img['id']:img['checksum'] for img in group['screenshots']} for row in previous['locales'] for group in row['sets']}
 def verified_picture(picture_id,asset):
     for attempt in range(30):

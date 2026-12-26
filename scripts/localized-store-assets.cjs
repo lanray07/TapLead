@@ -9,7 +9,7 @@ const locales=JSON.parse(fs.readFileSync(path.join(root,'marketing/store-localiz
 const out=path.join(root,'artifacts/global-export');fs.mkdirSync(out,{recursive:true});
 const subset=process.argv[2]?.split(',');
 const fonts='C:/Windows/Fonts';
-const native=Object.fromEntries(Object.keys(locales).map(l=>[l,l.startsWith('zh')?l:l.split('-')[0]]));
+const native=Object.fromEntries(Object.keys(locales).map(l=>[l,l==='no'?'nb':l.startsWith('zh')?l:l.split('-')[0]]));
 const xml=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function source(prefix){const a=attachments.find(x=>x.suggestedHumanReadableName.startsWith(prefix));if(!a)throw Error('Missing actual capture '+prefix);return path.join(captureDir,a.exportedFileName)}
 function font(locale){
@@ -75,5 +75,5 @@ async function hero(locale,item,cardSource){
   await hero(locale,item,core[0]);
   console.log('Exported:',locale);
  }
- fs.writeFileSync(path.join(out,subset?'preview-manifest.json':'manifest.json'),JSON.stringify({source_run:'https://github.com/lanray07/TapLead/actions/runs/52003199333',source_commit:'b47145f',notes:'Native iPhone captures in 44 languages composed for 50 storefronts and three display sizes. Machine translation pending independent review.',assets:manifest},null,2)+'\n');
+ fs.writeFileSync(path.join(out,subset?(process.env.MANIFEST_NAME||'preview-manifest.json'):'manifest.json'),JSON.stringify({source_run:'https://github.com/lanray07/TapLead/actions/runs/52003199333',source_commit:'b47145f',notes:'Native iPhone captures in 44 languages composed for 50 storefronts and three display sizes. Machine translation pending independent review.',assets:manifest},null,2)+'\n');
 })();
