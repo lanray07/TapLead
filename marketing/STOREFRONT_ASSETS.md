@@ -2,6 +2,8 @@
 
 [Download the artwork](https://github.com/lanray07/TapLead/releases/tag/storefront-commitments-b47145f). The ZIP contains 650 images. Each storefront has four screenshots each for iPhone (1206 × 2622), Duo inner (2007 × 2853) and Duo outer (1398 × 2034), plus one header PNG (5244 × 2950) reused for search. These are real iPhone simulator screens in localized compositions. The dimensions do not establish testing on Duo hardware.
 
+The [fresh Apple inspection](https://github.com/lanray07/TapLead/actions/runs/52013484386) matched all 600 expected screenshot checksums and COMPLETE states. [Placement readback](https://github.com/lanray07/TapLead/actions/runs/52011772077) verified 50 header and 50 search assignments. The full ledger is store-screenshot-verification.json. The ZIP SHA-256 is 03ee5ff70aa4d85813bef29c9ae47a8d1d4729af285907ee92a8d021b87faf8b.
+
 ## Build and verify
 
 1. Run Localized native captures on GitHub Actions. Download the native-* artifacts under artifacts/native-run1/. Put successful retries in artifacts/native-run2/ and subsequent numbered directories. Only use captures matching the intended version.

@@ -36,7 +36,11 @@ final class TapLeadUITests:XCTestCase {
         app.segmentedControls.buttons["Logo"].tap()
         app.buttons["Choose logo"].tap()
         let photo=app.scrollViews["photosView_content_scroll_view"].images.matching(identifier:"PXGGridLayout-Info").firstMatch
-        XCTAssertTrue(photo.waitForExistence(timeout:20),app.debugDescription)
+        // Cold PhotosUI on a hosted simulator can spend over 20s indexing the seeded image.
+        guard photo.waitForExistence(timeout:120) else {
+            XCTFail("Photos picker did not expose the seeded image. " + app.debugDescription)
+            return
+        }
         // PhotosUI exposes the remote thumbnail but reports no accessibility hit point.
         photo.coordinate(withNormalizedOffset:CGVector(dx:0.5,dy:0.5)).tap()
         XCTAssertTrue(app.staticTexts["Logo added"].waitForExistence(timeout:20),app.debugDescription)

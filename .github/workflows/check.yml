@@ -1,9 +1,14 @@
 name: TapLead checks
 on:
   push:
+    branches: ["**"]
   pull_request:
   workflow_dispatch:
     inputs:
+      logo_only:
+        description: 'Run the corner logo picker regression in isolation'
+        type: boolean
+        default: false
       native_only:
         description: 'Run native unit tests only (full UI suite remains the default)'
         type: boolean
@@ -51,7 +56,7 @@ jobs:
     runs-on: macos-15-intel
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
-    timeout-minutes: 65
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Report Xcode version
@@ -82,6 +87,9 @@ jobs:
           TEST_SELECTION=()
           if [ "${{ inputs.native_only }}" = "true" ]; then
             TEST_SELECTION=(-only-testing:TapLeadNativeTests)
+          fi
+          if [ "${{ inputs.logo_only }}" = "true" ]; then
+            TEST_SELECTION=(-only-testing:TapLeadUITests/TapLeadUITests/testCornerLogoImportPersistsAndCanBeRemoved)
           fi
           # Real StoreKit session tests run in pro-purchases.yml on a compatible
           # runtime. iOS 26.3–26.5's CLI SKTestSession defect returns no products.
