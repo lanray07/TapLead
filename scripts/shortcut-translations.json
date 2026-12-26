@@ -156,10 +156,10 @@
     "Legg til en merknad i ${applicationName}"
   ],
   "or": [
-    "${applicationName} ରେ ମୋ କାର୍ଡ ଖୋଲ |",
-    "${applicationName} ରେ ମୋର QR କୋଡ୍ ଦେଖାନ୍ତୁ |",
-    "${applicationName} ରେ ଅନୁସରଣ ଦେଖାନ୍ତୁ |",
-    "${applicationName} ରେ ଏକ ନୋଟ୍ ଯୋଡନ୍ତୁ |"
+    "${applicationName} ରେ ମୋ କାର୍ଡ ଖୋଲ",
+    "${applicationName} ରେ ମୋର QR କୋଡ୍ ଦେଖାନ୍ତୁ",
+    "${applicationName} ରେ ଅନୁସରଣ ଦେଖାନ୍ତୁ",
+    "${applicationName} ରେ ଏକ ନୋଟ୍ ଯୋଡନ୍ତୁ"
   ],
   "pa": [
     "${applicationName} ਵਿੱਚ ਮੇਰਾ ਕਾਰਡ ਖੋਲ੍ਹੋ",

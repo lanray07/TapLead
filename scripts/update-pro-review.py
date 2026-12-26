@@ -96,6 +96,7 @@ for sub_id, product_id, prefix in [
 
 copy=json.loads(Path('marketing/pro-localizations.json').read_text())
 locales=json.loads(Path('marketing/store-metadata-verification.json').read_text())['verified_localizations']
+blocked=[]
 for sid,period in [('22439298','group'),('6818996322','monthly'),('6818996808','yearly')]:
     parent='subscriptionGroup' if period=='group' else 'subscription'
     kind=parent+'Localizations'
@@ -110,9 +111,18 @@ for sid,period in [('22439298','group'),('6818996322','monthly'),('6818996808','
         current=saved.get(locale)
         if current and all(current['attributes'].get(k)==v for k,v in attrs.items()):continue
         if not current:attrs['locale']=locale
-        result=helper.write(kind,attrs,current['id'] if current else None,(parent,parent+'s',sid))
+        try:
+            result=helper.write(kind,attrs,current['id'] if current else None,(parent,parent+'s',sid))
+        except RuntimeError as exc:
+            if 'HTTP 409' not in str(exc):raise
+            blocked.append((period,locale,str(exc)))
+            print('Apple localization restriction',blocked[-1],flush=True)
+            break
         assert all(result['attributes'].get(k)==v for k,v in attrs.items())
         print('Localized',period,locale,flush=True)
+    if any(row[0]==period for row in blocked):continue
     actual=helper.listing(path)
     assert {r['locale'] for r in locales} <= {x['attributes']['locale'] for x in actual}
     print('Verified',period,len(actual),flush=True)
+
+if blocked:raise SystemExit('Plan localizations pending Apple review access')

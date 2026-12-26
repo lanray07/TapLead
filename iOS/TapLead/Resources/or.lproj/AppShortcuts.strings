@@ -1,5 +1,5 @@
 /* Agent-authored phrases; human language and Siri device review pending. */
-"Open my card in ${applicationName}" = "${applicationName} ରେ ମୋ କାର୍ଡ ଖୋଲ |";
-"Show my QR in ${applicationName}" = "${applicationName} ରେ ମୋର QR କୋଡ୍ ଦେଖାନ୍ତୁ |";
-"Show follow-ups in ${applicationName}" = "${applicationName} ରେ ଅନୁସରଣ ଦେଖାନ୍ତୁ |";
-"Add a note in ${applicationName}" = "${applicationName} ରେ ଏକ ନୋଟ୍ ଯୋଡନ୍ତୁ |";
+"Open my card in ${applicationName}" = "${applicationName} ରେ ମୋ କାର୍ଡ ଖୋଲ";
+"Show my QR in ${applicationName}" = "${applicationName} ରେ ମୋର QR କୋଡ୍ ଦେଖାନ୍ତୁ";
+"Show follow-ups in ${applicationName}" = "${applicationName} ରେ ଅନୁସରଣ ଦେଖାନ୍ତୁ";
+"Add a note in ${applicationName}" = "${applicationName} ରେ ଏକ ନୋଟ୍ ଯୋଡନ୍ତୁ";

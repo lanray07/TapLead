@@ -54,7 +54,7 @@ def main():
         assert not any(x in (item['description']+item['keywords']).lower() for x in ['nfc','unlimited','badge scan'])
     app=api('/v1/apps/'+APP)['data'];assert app['attributes']['bundleId']=='com.TapLead.app'
     if args.mode=='inspect':
-        for item in listing('/v1/apps/'+APP+'/buildUploads?filter[platform]=IOS&sort=-uploadedDate&limit=5')[:5]:
+        for item in listing('/v1/apps/'+APP+'/buildUploads?filter[platform]=IOS&sort=-cfBundleVersion&limit=5')[:5]:
             print('Apple upload',item['attributes']['cfBundleVersion'],item['attributes']['state'])
         for build in listing('/v1/builds?filter[app]='+APP+'&sort=-uploadedDate&limit=5')[:5]:
             attrs=build['attributes']
