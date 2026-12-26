@@ -28,7 +28,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   purchases:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
     timeout-minutes: 30

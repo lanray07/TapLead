@@ -48,7 +48,9 @@ jobs:
       - name: Check all app widget and permission translations
         run: python3 ../scripts/localize.py --check
   swift:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
