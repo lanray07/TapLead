@@ -20,6 +20,20 @@ import TapLeadCore
     private var indexedCardsSignature=""
     var cards: [Card] { snapshot.cards }
     var leads: [Lead] { snapshot.leads }
+    var commitments: [Commitment] { snapshot.commitments ?? [] }
+    func addCommitment(_ record: Commitment) {
+        guard record.isValid, leads.contains(where: { $0.id == record.leadID }),
+              !commitments.contains(where: { $0.id == record.id }) else { return }
+        snapshot.commitments = commitments + [record]
+        persist()
+    }
+    func completeCommitment(_ id: UUID, evidence: String) {
+        var records = commitments
+        guard let index = records.firstIndex(where: { $0.id == id }),
+              records[index].complete(evidence: evidence) else { return }
+        snapshot.commitments = records
+        persist()
+    }
     var demo: Bool { snapshot.demo }
     var selectedCard: Card? { snapshot.cards.first { $0.id == snapshot.selectedCardID } ?? snapshot.cards.first }
     var dueLeads: [Lead] { leads.filter { $0.status != .won && $0.status != .archived && ($0.followUp.map { $0 < Calendar.current.date(byAdding:.day,value:1,to:Calendar.current.startOfDay(for:Date()))! } ?? false) }.sorted { ($0.followUp ?? .distantFuture) < ($1.followUp ?? .distantFuture) } }
@@ -72,6 +86,7 @@ import TapLeadCore
         persist()
     }
     func deleteLead(_ id: UUID) {
+        snapshot.commitments = commitments.filter { $0.leadID != id }
         snapshot.leads.removeAll { $0.id == id }; snapshot.pendingLeadIDs.removeAll { $0 == id }
         if !snapshot.deletedLeadIDs.contains(id) { snapshot.deletedLeadIDs.append(id) }
         NotificationService.cancel(id); persist()
