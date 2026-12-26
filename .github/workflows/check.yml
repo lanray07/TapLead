@@ -59,7 +59,7 @@ jobs:
       - name: Test shared Swift code
         run: swift test
       - name: Install XcodeGen
-        run: brew install xcodegen
+        run: bash scripts/ci-xcodegen.sh
       - name: Generate Xcode project
         run: xcodegen generate
       - name: Build app and widget

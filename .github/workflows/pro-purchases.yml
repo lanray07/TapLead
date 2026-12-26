@@ -38,7 +38,7 @@ jobs:
         device: [iPhone, iPad]
     steps:
       - uses: actions/checkout@v4
-      - run: brew install xcodegen
+      - run: bash scripts/ci-xcodegen.sh
       - name: Configure public API and select available device
         env:
           TAPLEAD_API_URL: ${{ vars.TAPLEAD_API_URL }}
