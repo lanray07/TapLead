@@ -12,6 +12,21 @@ public struct Commitment: Codable, Identifiable, Equatable, Sendable {
     public var owner: CommitmentOwner
     public var due: Date
     public var supportingNote: String
+    public var reminder: Bool?
+    public private(set) var previousDueDates: [Date]?
+    public func revised(action: String, note: String, due: Date, owner: CommitmentOwner, reminder: Bool) -> Self? {
+        guard completedAt == nil else { return nil }
+        var copy = self
+        copy.action = action.trimmingCharacters(in: .whitespacesAndNewlines)
+        copy.supportingNote = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        copy.owner = owner
+        copy.reminder = reminder
+        if due != self.due {
+            copy.previousDueDates = (previousDueDates ?? []) + [self.due]
+            copy.due = due
+        }
+        return copy.isValid ? copy : nil
+    }
     public var createdAt: Date
     public private(set) var completedAt: Date?
     public private(set) var completionEvidence: String?
@@ -33,6 +48,7 @@ public struct Commitment: Codable, Identifiable, Equatable, Sendable {
     @discardableResult public mutating func complete(evidence: String, now: Date = Date()) -> Bool {
         let value = evidence.trimmingCharacters(in: .whitespacesAndNewlines)
         guard completedAt == nil, !value.isEmpty, value.count <= 4000 else { return false }
+        reminder = false
         completedAt = now
         completionEvidence = value
         return true

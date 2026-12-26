@@ -23,6 +23,9 @@ on:
       - .github/workflows/pro-purchases.yml
 permissions:
   contents: read
+concurrency:
+  group: purchases-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 jobs:
   purchases:
     runs-on: macos-latest
@@ -58,6 +61,7 @@ jobs:
             -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
             -derivedDataPath DerivedData -parallel-testing-enabled NO \
             -only-testing:TapLeadNativeTests/PurchaseLoadingTests \
+            -only-testing:TapLeadUITests/CommitmentUITests \
             -only-testing:TapLeadUITests/ProPurchaseUITests \
             -resultBundlePath artifacts/Pro.xcresult CODE_SIGNING_ALLOWED=NO \
             test 2>&1 | tee artifacts/pro-tests.log

@@ -38,4 +38,18 @@ final class CommitmentTests: XCTestCase {
         XCTAssertFalse(Commitment(leadID: UUID(), action: "Action", owner: .me, due: now, supportingNote: " ").isValid)
         XCTAssertFalse(Commitment(leadID: UUID(), action: String(repeating: "x", count: 241), owner: .me, due: now, supportingNote: "Note").isValid)
     }
+
+    func testRevisionRetainsOriginalDatesAndLocksEvidence() throws {
+        let record = Commitment(leadID: UUID(), action: "Call", owner: .me, due: now, supportingNote: "Meeting")
+        let tomorrow = now.addingTimeInterval(86400)
+        var edited = try XCTUnwrap(record.revised(action: " Call back ", note: "Requested", due: tomorrow, owner: .connection, reminder: true))
+        XCTAssertEqual(edited.id, record.id)
+        XCTAssertEqual(edited.action, "Call back")
+        XCTAssertEqual(edited.previousDueDates, [now])
+        XCTAssertEqual(edited.reminder, true)
+        XCTAssertNil(edited.revised(action: " ", note: "Test", due: tomorrow, owner: .me, reminder: false))
+        XCTAssertTrue(edited.complete(evidence: "Called"))
+        XCTAssertEqual(edited.reminder, false)
+        XCTAssertNil(edited.revised(action: "Change", note: "Test", due: tomorrow, owner: .me, reminder: false))
+    }
 }

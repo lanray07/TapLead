@@ -21,18 +21,33 @@ import TapLeadCore
     var cards: [Card] { snapshot.cards }
     var leads: [Lead] { snapshot.leads }
     var commitments: [Commitment] { snapshot.commitments ?? [] }
-    func addCommitment(_ record: Commitment) {
-        guard record.isValid, leads.contains(where: { $0.id == record.leadID }),
-              !commitments.contains(where: { $0.id == record.id }) else { return }
-        snapshot.commitments = commitments + [record]
-        persist()
+    private func commitRecords(_ records: [Commitment]) -> Bool {
+        let original = snapshot.commitments
+        snapshot.commitments = records
+        guard persist() else { snapshot.commitments = original; return false }
+        return true
     }
-    func completeCommitment(_ id: UUID, evidence: String) {
+
+    func saveCommitment(_ record: Commitment, replacing original: Commitment?) -> Bool {
+        guard record.isValid, leads.contains(where: { $0.id == record.leadID }),
+              commitments.first(where: { $0.id == record.id }) == original,
+              original?.completedAt == nil else { return false }
+        return commitRecords(commitments.filter { $0.id != record.id } + [record])
+    }
+
+    func deleteCommitment(_ id: UUID) {
+        if commitRecords(commitments.filter { $0.id != id }) { NotificationService.cancel(id) }
+    }
+
+    func completeCommitment(_ id: UUID, evidence: String) -> Bool {
         var records = commitments
         guard let index = records.firstIndex(where: { $0.id == id }),
-              records[index].complete(evidence: evidence) else { return }
-        snapshot.commitments = records
-        persist()
+              records[index].complete(evidence: evidence), commitRecords(records) else { return false }
+        NotificationService.cancel(id)
+        return true
+    }
+    private func cancelCommitmentAlerts() {
+        for record in commitments { NotificationService.cancel(record.id) }
     }
     var demo: Bool { snapshot.demo }
     var selectedCard: Card? { snapshot.cards.first { $0.id == snapshot.selectedCardID } ?? snapshot.cards.first }
@@ -68,9 +83,9 @@ import TapLeadCore
         }
         #endif
     }
-    func persist() {
-        do { try JSONEncoder().encode(snapshot).write(to: storage, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]); updateWidget();let signature=cards.filter(\.published).map{"\($0.id)|\($0.name)|\($0.title)|\($0.company)"}.joined(separator:"\n");if signature != indexedCardsSignature{indexedCardsSignature=signature;SpotlightService.update(cards)} }
-        catch { self.error = String(localized: "Your changes could not be saved. Please try again.") }
+    @discardableResult func persist() -> Bool {
+        do { try JSONEncoder().encode(snapshot).write(to: storage, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]); updateWidget();let signature=cards.filter(\.published).map{"\($0.id)|\($0.name)|\($0.title)|\($0.company)"}.joined(separator:"\n");if signature != indexedCardsSignature{indexedCardsSignature=signature;SpotlightService.update(cards)}; return true }
+        catch { self.error = String(localized: "Your changes could not be saved. Please try again."); return false }
     }
     func select(_ card: Card) { snapshot.selectedCardID = card.id; persist() }
     func saveCard(_ card: Card, acknowledged:Bool=false) {
@@ -86,6 +101,7 @@ import TapLeadCore
         persist()
     }
     func deleteLead(_ id: UUID) {
+        for record in commitments where record.leadID == id { NotificationService.cancel(record.id) }
         snapshot.commitments = commitments.filter { $0.leadID != id }
         snapshot.leads.removeAll { $0.id == id }; snapshot.pendingLeadIDs.removeAll { $0 == id }
         if !snapshot.deletedLeadIDs.contains(id) { snapshot.deletedLeadIDs.append(id) }
@@ -93,21 +109,28 @@ import TapLeadCore
     }
     func startDemo() {
         guard !authenticated else { return }
-        snapshot = AppSnapshot(); snapshot.demo = true
+        cancelCommitmentAlerts(); snapshot = AppSnapshot(); snapshot.demo = true
         var c = Card(); c.name = "Alex Morgan"; c.preferredName = "Alex"; c.title = "Brand strategist"; c.company = "Morgan Studio"; c.headline = "Good conversations. Great possibilities."; c.bio = "I help ambitious businesses find their voice and build brands people remember."; c.email = "alex@example.com"; c.website = "https://example.com"; c.location = "London, United Kingdom"
         snapshot.cards = [c]; snapshot.selectedCardID = c.id
         for (name,company,context,offset,status) in [("Sarah Chen","Greenfield Properties","London property conference. Interested in a new brand for two commercial properties.",-1,LeadStatus.followUp),("James Wilson","Forma Architecture","Met at Design Week. Send portfolio and discuss the studio launch.",1,.new),("Amara Okafor","Bloom Collective","Coffee after the founders breakfast. Exploring a collaboration.",3,.active)] {
             var l = Lead(); l.name=name; l.company=company; l.context=context; l.notes=context; l.cardID=c.id; l.source="event"; l.status=status; l.followUp=Calendar.current.date(byAdding:.day,value:offset,to:Date()); l.tags=["Networking"]; l.timeline=[TimelineEntry(kind:"met",text:context)]; snapshot.leads.append(l)
         }
+        if !ProcessInfo.processInfo.arguments.contains("--empty-promises") {
+            snapshot.commitments = snapshot.leads.prefix(2).enumerated().map { index, lead in
+                Commitment(leadID: lead.id, action: index == 0 ? String(localized: "Send the proposal") : String(localized: "Confirm the meeting date"),
+                           owner: index == 0 ? .me : .connection, due: Date().addingTimeInterval(index == 0 ? -3600 : 86400),
+                           supportingNote: lead.context)
+            }
+        }
         persist()
     }
-    func beginLocal() { snapshot = AppSnapshot(); snapshot.cards = [Card()]; snapshot.selectedCardID = snapshot.cards[0].id; persist() }
+    func beginLocal() { cancelCommitmentAlerts(); snapshot = AppSnapshot(); snapshot.cards = [Card()]; snapshot.selectedCardID = snapshot.cards[0].id; persist() }
     func signedIn(_ response: AuthResponse) async throws {
         try Keychain.set(response.token); authenticated = true
         sessionEpoch += 1
         UserDefaults.standard.set(response.userID,forKey:"TapLeadUserID")
         // Never upload demo identities or sample leads into a real account.
-        if snapshot.demo { snapshot = AppSnapshot() }
+        if snapshot.demo { cancelCommitmentAlerts(); snapshot = AppSnapshot() }
         await synchronize()
         if snapshot.cards.isEmpty { snapshot.cards = [Card()] }
         persist()
@@ -173,13 +196,13 @@ import TapLeadCore
         do {
             do {let _:EmptyResponse=try await api.request("api/auth/logout",method:"POST")}
             catch ServiceError.response(let status,_) where status == 401 { /* Session already expired or revoked. */ }
-            sessionEpoch += 1;for lead in leads{NotificationService.cancel(lead.id)};try Keychain.set(nil);authenticated=false;pro=false;UserDefaults.standard.removeObject(forKey:"TapLeadUserID");snapshot=AppSnapshot();persist()
+            sessionEpoch += 1;cancelCommitmentAlerts();for lead in leads{NotificationService.cancel(lead.id)};try Keychain.set(nil);authenticated=false;pro=false;UserDefaults.standard.removeObject(forKey:"TapLeadUserID");snapshot=AppSnapshot();persist()
         }
         catch { self.error=error.localizedDescription }
     }
     func deleteAccount() async throws {
         let _: EmptyResponse = try await api.request("api/account",method:"DELETE")
-        sessionEpoch += 1;for lead in leads{NotificationService.cancel(lead.id)}
+        sessionEpoch += 1;cancelCommitmentAlerts();for lead in leads{NotificationService.cancel(lead.id)}
         try Keychain.set(nil); authenticated=false;pro=false;UserDefaults.standard.removeObject(forKey:"TapLeadUserID"); snapshot=AppSnapshot(); persist()
     }
     func updateWidget() {

@@ -14,7 +14,13 @@ struct AnalyticsView:View {
         ScrollView {
             VStack(alignment:.leading,spacing:24) {
                 if store.demo{DemoBanner()}
-                Text("Know what\nopens doors.").font(.system(.largeTitle,design:.rounded,weight:.bold))
+                Text("Commitments").font(.system(.largeTitle,design:.rounded,weight:.bold))
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("All time").font(.caption.bold()).foregroundStyle(.secondary)
+                    LabeledContent("Completed", value: store.commitments.filter { $0.completedAt != nil }.count.formatted())
+                    LabeledContent("Overdue", value: store.commitments.filter { $0.isOverdue(at: Date()) }.count.formatted())
+                    NavigationLink { CommitmentsView() } label: { Label("See all", systemImage: "checklist") }
+                }.padding().background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20))
                 Text("A clearer picture of your introductions.").foregroundStyle(.secondary)
                 Picker("Date range",selection:$days){Text("7 days").tag(7);Text("30 days").tag(30);Text("90 days").tag(90);Text("All time").tag(0)}.pickerStyle(.segmented)
                 if loading{ProgressView()}

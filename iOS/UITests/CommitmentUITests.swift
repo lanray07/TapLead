@@ -3,21 +3,24 @@ import XCTest
 final class CommitmentUITests: XCTestCase {
     func testRecordAndCompletePromise() {
         let app = XCUIApplication()
-        app.launchArguments = ["--demo"]
+        app.launchArguments = ["--demo", "--empty-promises"]
         app.launch()
         app.descendants(matching: .any)["open-commitments"].firstMatch.tap()
         app.buttons["Add commitment"].tap()
-        app.buttons["Connection"].tap()
+        app.buttons["commitment-connection"].tap()
         app.buttons["Sarah Chen"].tap()
         let action = app.descendants(matching: .any)["commitment-action"].firstMatch
         action.tap()
         action.typeText("Send the proposal")
         let note = app.descendants(matching: .any)["commitment-note"].firstMatch
+        if !note.isHittable { app.swipeUp() }
         note.tap()
         note.typeText("Sarah requested a proposal after our meeting")
         app.buttons["Save"].tap()
         XCTAssertTrue(app.staticTexts["Send the proposal"].waitForExistence(timeout: 5))
-        app.buttons["Record completion"].tap()
+        let complete = app.buttons["Record completion"]
+        if !complete.isHittable { app.swipeUp() }
+        complete.tap()
         let evidence = app.descendants(matching: .any)["commitment-evidence"].firstMatch
         evidence.tap()
         evidence.typeText("Proposal delivered by email")

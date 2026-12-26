@@ -22,6 +22,7 @@ struct LeadEditor: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State var lead=Lead()
+    @State private var addingPromise = false
     @State private var saved=false
     @State private var voice=false
     @State private var introduction=false
@@ -34,6 +35,9 @@ struct LeadEditor: View {
                     Image(systemName:"checkmark.circle.fill").font(.system(size:48)).foregroundStyle(Palette.accent)
                     Text("A good start. What next?").font(.largeTitle.bold())
                     Text(verbatim:lead.name).font(.title3).foregroundStyle(.secondary)
+                    Button { addingPromise = true } label: { Label("Add commitment", systemImage: "checklist") }
+                        .buttonStyle(.borderedProminent)
+                        .sheet(isPresented: $addingPromise) { CommitmentEditor(leadID: lead.id) }
                     Button{introduction=true}label:{Label("Send introduction",systemImage:"envelope")}.frame(minHeight:44)
                     NavigationLink{LeadDetailView(leadID:lead.id)}label:{Label("Book follow-up",systemImage:"calendar")}.frame(minHeight:44)
                     NavigationLink{LeadDetailView(leadID:lead.id)}label:{Label("Add reminder",systemImage:"bell")}.frame(minHeight:44)
