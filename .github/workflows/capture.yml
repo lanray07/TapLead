@@ -1,7 +1,7 @@
 name: Localized native captures
 on:
   push:
-    branches: [codex/asset-refresh]
+    branches: [codex/gujarati-capture]
     paths: ['iOS/UITests/StoreCaptureTests.swift', '.github/workflows/capture.yml']
   workflow_dispatch:
 permissions:
@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        batch: [25]
+        batch: [11]
     steps:
       - uses: actions/checkout@v4
       - run: bash scripts/ci-xcodegen.sh
@@ -25,7 +25,7 @@ jobs:
       - run: |
           set -o pipefail
           args=()
-          for i in 25; do
+          for i in 11; do
             args+=("-only-testing:TapLeadUITests/StoreCaptureTests/test$(printf '%02d' "$i")")
           done
           xcrun simctl bootstatus "$SIMULATOR_ID" -b
@@ -42,4 +42,5 @@ jobs:
         with:
           name: native-${{ matrix.batch }}
           path: captures/
+
 
