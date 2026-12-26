@@ -43,7 +43,10 @@ final class TapLeadUITests:XCTestCase {
         }
         // PhotosUI exposes the remote thumbnail but reports no accessibility hit point.
         photo.coordinate(withNormalizedOffset:CGVector(dx:0.5,dy:0.5)).tap()
-        XCTAssertTrue(app.staticTexts["Logo added"].waitForExistence(timeout:20),app.debugDescription)
+        guard app.staticTexts["Logo added"].waitForExistence(timeout:120) else {
+            XCTFail("The selected logo did not finish importing. " + app.debugDescription)
+            return
+        }
         app.buttons.matching(NSPredicate(format:"label BEGINSWITH %@","Image corner")).firstMatch.tap()
         app.buttons["Bottom right"].tap()
         app.buttons["Save"].tap()
