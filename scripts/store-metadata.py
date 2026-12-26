@@ -53,6 +53,15 @@ def main():
         assert len('TapLead — '+', '.join(item['captions'])+'.')<=170,locale
         assert not any(x in (item['description']+item['keywords']).lower() for x in ['nfc','unlimited','badge scan'])
     app=api('/v1/apps/'+APP)['data'];assert app['attributes']['bundleId']=='com.TapLead.app'
+    if args.mode=='inspect':
+        for build in listing('/v1/builds?filter[app]='+APP+'&sort=-uploadedDate&limit=5')[:5]:
+            attrs=build['attributes']
+            details=api('/v1/builds/'+build['id']+'/buildBetaDetail')['data']['attributes']
+            print('TestFlight build',attrs['version'],attrs['processingState'],details.get('internalBuildState'),details.get('externalBuildState'),flush=True)
+        for group in listing('/v1/apps/'+APP+'/betaGroups?limit=200'):
+            if group['attributes'].get('isInternalGroup'):
+                print('Internal group automatic distribution',group['attributes'].get('hasAccessToAllBuilds'),flush=True)
+        return
     if args.mode=='inspect-subscriptions':
         report={'app_id':APP,'notifications':{k:app['attributes'].get(k) for k in ['subscriptionStatusUrl','subscriptionStatusUrlVersion','subscriptionStatusUrlForSandbox','subscriptionStatusUrlVersionForSandbox']},'subscriptions':[]}
         for group in listing('/v1/apps/'+APP+'/subscriptionGroups?limit=200'):
@@ -112,7 +121,7 @@ def main():
             il=write('appInfoLocalizations',ia,info_map.get(locale),('appInfo','appInfos',info['id']))
             # Creating app info also creates the matching version localization.
             version_map={v['attributes']['locale']:v['id'] for v in listing('/v1/appStoreVersions/'+version['id']+'/appStoreVersionLocalizations?limit=200')}
-            va={'description':item['description']+'\n\nTerms of Use (EULA): '+EULA+'\nPrivacy Policy: '+PRIVACY,'keywords':item['keywords'],'promotionalText':'TapLead — '+', '.join(item['captions'])+'.','supportUrl':SUPPORT,'marketingUrl':'https://github.com/lanray07/TapLead'}
+            va={'description':item['description']+'\n\n'+item['terms']+' (EULA): '+EULA+'\n'+item['privacy']+': '+PRIVACY,'keywords':item['keywords'],'promotionalText':'TapLead — '+', '.join(item['captions'])+'.','supportUrl':SUPPORT,'marketingUrl':'https://github.com/lanray07/TapLead'}
             if locale not in version_map:va['locale']=locale
             vl=write('appStoreVersionLocalizations',va,version_map.get(locale),('appStoreVersion','appStoreVersions',version['id']))
             # Read back actual saved public metadata, not just a successful request.

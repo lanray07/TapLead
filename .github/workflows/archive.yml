@@ -32,7 +32,7 @@ jobs:
           fi
       - name: Install build dependencies
         run: |
-          brew install xcodegen
+          bash scripts/ci-xcodegen.sh
           python3 -m venv "$RUNNER_TEMP/signing-python"
           "$RUNNER_TEMP/signing-python/bin/pip" install cryptography PyYAML
       - name: Configure existing Apple app and temporary signing credentials

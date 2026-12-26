@@ -1,0 +1,5 @@
+/* Agent-authored phrases; human language and Siri device review pending. */
+"Open my card in ${applicationName}" = "在 ${applicationName} 中開啟我的卡";
+"Show my QR in ${applicationName}" = "在 ${applicationName} 中顯示我的二維碼";
+"Show follow-ups in ${applicationName}" = "在 ${applicationName} 中顯示後續內容";
+"Add a note in ${applicationName}" = "在 ${applicationName} 中加入註釋";

@@ -18,6 +18,11 @@ struct SettingsView:View {
             }}else{Button("Sign in or create an account"){auth=true}};Button("TapLead Pro"){paywall=true}}
             Section("Your data, your choice") {Text("Private contact fields stay out of public profiles and vCards. Anonymous views never identify visitors. Voice recognition runs on device; raw recordings are not retained.").font(.subheadline);Button("Export my data"){exportData()};if let exportURL{ShareLink(item:exportURL){Label("Share data export",systemImage:"square.and.arrow.up")}};if store.authenticated{Button("Delete account",role:.destructive){deleting=true}}}
             Section("Sync") {Text("Commitments").font(.headline);Text("Private records on this device. Not synced or confirmed by the other person.").font(.caption).foregroundStyle(.secondary);Text(store.authenticated ? store.syncMessage:String(localized:"Your cards and notes are saved on this iPhone."));Text("Native notes can be captured offline. Public profiles, publication, AI and cloud sync require internet.").font(.caption).foregroundStyle(.secondary);Button("Sync now"){Task{await store.synchronize()}}.disabled(!store.authenticated || store.syncing)}
+            Section {
+                if let settings = URL(string: UIApplication.openSettingsURLString) {
+                    Link(destination: settings) { Label("App language", systemImage: "globe") }
+                }
+            }
             Section("About TapLead") {Text("Tap. Connect. Convert.");policyLink("Privacy policy",key:"TapLeadPrivacyURL");policyLink("Terms of use",key:"TapLeadTermsURL");Text("Version 1.0 Â· Business / Productivity").font(.caption).foregroundStyle(.secondary)}
         }
         .confirmationDialog("Signing out removes your commitments from this device. Export a copy first to keep them.", isPresented: $confirmSignOut, titleVisibility: .visible) {

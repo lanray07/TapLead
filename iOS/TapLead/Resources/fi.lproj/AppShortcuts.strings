@@ -1,0 +1,5 @@
+/* Agent-authored phrases; human language and Siri device review pending. */
+"Open my card in ${applicationName}" = "Avaa korttini ${applicationName}issa";
+"Show my QR in ${applicationName}" = "Näytä QR-koodini ${applicationName}issa";
+"Show follow-ups in ${applicationName}" = "Näytä jatkotoimet ${applicationName}issa";
+"Add a note in ${applicationName}" = "Lisää muistiinpano ${applicationName}iin";

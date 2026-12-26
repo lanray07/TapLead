@@ -4,7 +4,7 @@ Never submits user content. No credentials are written into application resource
 import argparse, json, os, pathlib, re, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CATALOG = ROOT / 'iOS/TapLead/Resources/Localizable.xcstrings'
-LANGUAGES = ['en','es','fr','de','it','pt','nl','ja','ko','zh-Hans']
+LANGUAGES = ['en', 'ar', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'es', 'fi', 'fr', 'gu', 'he', 'hi', 'hr', 'hu', 'id', 'it', 'ja', 'kn', 'ko', 'ml', 'mr', 'ms', 'nl', 'no', 'or', 'pa', 'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant']
 parser = argparse.ArgumentParser()
 parser.add_argument('--draft', choices=LANGUAGES[1:])
 parser.add_argument('--check', action='store_true')
@@ -83,7 +83,7 @@ overrides=json.loads((ROOT/'scripts/localization-overrides.json').read_text(enco
 for key,entry in catalog['strings'].items():
     for language in LANGUAGES[1:]:
         unit=entry['localizations'][language]['stringUnit']
-        if language not in {'ja','zh-Hans'}:
+        if language in {'de','fr','es','pt','it','nl','ko'}:
             unit['value']=re.sub(r'([.;!?])(?=[A-ZÀ-Ü가-힣])',r'\1 ',unit['value'])
             unit['value']=re.sub(r';(?=[a-zà-ÿ])','; ',unit['value'])
         unit['value']=unit['value'].replace('\u200b','').replace('\u200c','')

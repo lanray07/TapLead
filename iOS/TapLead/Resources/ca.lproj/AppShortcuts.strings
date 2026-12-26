@@ -1,0 +1,5 @@
+/* Agent-authored phrases; human language and Siri device review pending. */
+"Open my card in ${applicationName}" = "Obre la meva targeta a ${applicationName}";
+"Show my QR in ${applicationName}" = "Mostra el meu codi QR a ${applicationName}";
+"Show follow-ups in ${applicationName}" = "Mostra els seguiments a ${applicationName}";
+"Add a note in ${applicationName}" = "Afegiu una nota a ${applicationName}";

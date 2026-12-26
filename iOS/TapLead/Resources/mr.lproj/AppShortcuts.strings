@@ -1,0 +1,5 @@
+/* Agent-authored phrases; human language and Siri device review pending. */
+"Open my card in ${applicationName}" = "माझे कार्ड ${applicationName} मध्ये उघडा";
+"Show my QR in ${applicationName}" = "${applicationName} मध्ये माझा QR कोड दाखवा";
+"Show follow-ups in ${applicationName}" = "${applicationName} मध्ये फॉलो-अप दाखवा";
+"Add a note in ${applicationName}" = "${applicationName} मध्ये एक टीप जोडा";

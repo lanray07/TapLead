@@ -1,0 +1,5 @@
+/* Agent-authored phrases; human language and Siri device review pending. */
+"Open my card in ${applicationName}" = "Відкрийте мою картку в ${applicationName}";
+"Show my QR in ${applicationName}" = "Показати мій QR-код у ${applicationName}";
+"Show follow-ups in ${applicationName}" = "Показати подальші дії в ${applicationName}";
+"Add a note in ${applicationName}" = "Додайте примітку в ${applicationName}";

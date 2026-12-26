@@ -1,0 +1,5 @@
+/* Agent-authored phrases; human language and Siri device review pending. */
+"Open my card in ${applicationName}" = "Otvori moju karticu u ${applicationName}-u";
+"Show my QR in ${applicationName}" = "Prikaži moj QR kod u ${applicationName}-u";
+"Show follow-ups in ${applicationName}" = "Prikaži praćenja u ${applicationName}-u";
+"Add a note in ${applicationName}" = "Dodajte bilješku u ${applicationName}";

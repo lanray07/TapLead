@@ -1,0 +1,5 @@
+/* Agent-authored phrases; human language and Siri device review pending. */
+"Open my card in ${applicationName}" = "Buka kartu saya di ${applicationName}";
+"Show my QR in ${applicationName}" = "Tunjukkan kode QR saya di ${applicationName}";
+"Show follow-ups in ${applicationName}" = "Tampilkan tindak lanjut di ${applicationName}";
+"Add a note in ${applicationName}" = "Tambahkan catatan di ${applicationName}";

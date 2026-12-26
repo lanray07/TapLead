@@ -1,0 +1,5 @@
+/* Agent-authored phrases; human language and Siri device review pending. */
+"Open my card in ${applicationName}" = "${applicationName} ನಲ್ಲಿ ನನ್ನ ಕಾರ್ಡ್ ತೆರೆಯಿರಿ";
+"Show my QR in ${applicationName}" = "${applicationName} ನಲ್ಲಿ ನನ್ನ QR ಕೋಡ್ ತೋರಿಸಿ";
+"Show follow-ups in ${applicationName}" = "${applicationName} ನಲ್ಲಿ ಫಾಲೋ-ಅಪ್‌ಗಳನ್ನು ತೋರಿಸಿ";
+"Add a note in ${applicationName}" = "${applicationName} ನಲ್ಲಿ ಟಿಪ್ಪಣಿಯನ್ನು ಸೇರಿಸಿ";

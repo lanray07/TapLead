@@ -1,0 +1,5 @@
+/* Agent-authored phrases; human language and Siri device review pending. */
+"Open my card in ${applicationName}" = "Άνοιξε την κάρτα μου στο ${applicationName}";
+"Show my QR in ${applicationName}" = "Εμφάνιση του κωδικού QR μου στο ${applicationName}";
+"Show follow-ups in ${applicationName}" = "Εμφάνιση παρακολούθησης στο ${applicationName}";
+"Add a note in ${applicationName}" = "Προσθέστε μια σημείωση στο ${applicationName}";

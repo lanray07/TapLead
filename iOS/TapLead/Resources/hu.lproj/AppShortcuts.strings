@@ -1,0 +1,5 @@
+/* Agent-authored phrases; human language and Siri device review pending. */
+"Open my card in ${applicationName}" = "Nyissa meg a kártyámat az ${applicationName} alkalmazásban";
+"Show my QR in ${applicationName}" = "Mutasd meg a QR-kódomat az ${applicationName}-ban";
+"Show follow-ups in ${applicationName}" = "Nyomon követések megjelenítése az ${applicationName} alkalmazásban";
+"Add a note in ${applicationName}" = "Jegyzet hozzáadása az ${applicationName} alkalmazásban";

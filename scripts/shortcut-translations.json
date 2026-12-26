@@ -1,12 +1,266 @@
 {
-  "en": ["Open my card in ${applicationName}", "Show my QR in ${applicationName}", "Show follow-ups in ${applicationName}", "Add a note in ${applicationName}"],
-  "es": ["Abre mi tarjeta en ${applicationName}", "Muestra mi QR en ${applicationName}", "Muestra mis seguimientos en ${applicationName}", "Añade una nota en ${applicationName}"],
-  "fr": ["Ouvre ma carte dans ${applicationName}", "Affiche mon QR dans ${applicationName}", "Affiche mes suivis dans ${applicationName}", "Ajoute une note dans ${applicationName}"],
-  "de": ["Öffne meine Karte in ${applicationName}", "Zeige meinen QR-Code in ${applicationName}", "Zeige meine Nachbereitungen in ${applicationName}", "Füge eine Notiz in ${applicationName} hinzu"],
-  "it": ["Apri il mio biglietto in ${applicationName}", "Mostra il mio QR in ${applicationName}", "Mostra i follow-up in ${applicationName}", "Aggiungi una nota in ${applicationName}"],
-  "pt": ["Abra meu cartão no ${applicationName}", "Mostre meu QR no ${applicationName}", "Mostre meus acompanhamentos no ${applicationName}", "Adicione uma nota no ${applicationName}"],
-  "nl": ["Open mijn kaart in ${applicationName}", "Toon mijn QR-code in ${applicationName}", "Toon mijn opvolgingen in ${applicationName}", "Voeg een notitie toe in ${applicationName}"],
-  "ja": ["${applicationName}で自分のカードを開いて", "${applicationName}でQRコードを表示して", "${applicationName}でフォローアップを表示して", "${applicationName}でメモを追加して"],
-  "ko": ["${applicationName}에서 내 명함 열어 줘", "${applicationName}에서 QR 코드 보여 줘", "${applicationName}에서 후속 연락 보여 줘", "${applicationName}에서 메모 추가해 줘"],
-  "zh-Hans": ["在${applicationName}中打开我的名片", "在${applicationName}中显示我的二维码", "在${applicationName}中显示跟进事项", "在${applicationName}中添加备注"]
+  "ar": [
+    "افتح بطاقتي في ${applicationName}",
+    "إظهار رمز الاستجابة السريعة الخاص بي في ${applicationName}",
+    "إظهار المتابعات في ${applicationName}",
+    "أضف ملاحظة في ${applicationName}"
+  ],
+  "bn": [
+    "${applicationName} এ আমার কার্ড খুলুন",
+    "${applicationName} এ আমার QR কোড দেখান",
+    "${applicationName} এ ফলো-আপ দেখান",
+    "${applicationName} এ একটি নোট যোগ করুন"
+  ],
+  "ca": [
+    "Obre la meva targeta a ${applicationName}",
+    "Mostra el meu codi QR a ${applicationName}",
+    "Mostra els seguiments a ${applicationName}",
+    "Afegiu una nota a ${applicationName}"
+  ],
+  "cs": [
+    "Otevřít moji kartu v ${applicationName}",
+    "Zobrazit můj QR kód v ${applicationName}",
+    "Zobrazit sledování v ${applicationName}",
+    "Přidejte poznámku v ${applicationName}"
+  ],
+  "da": [
+    "Åbn mit kort i ${applicationName}",
+    "Vis min QR-kode i ${applicationName}",
+    "Vis opfølgninger i ${applicationName}",
+    "Tilføj en note i ${applicationName}"
+  ],
+  "de": [
+    "Öffne meine Karte in ${applicationName}",
+    "Zeige meinen QR-Code in ${applicationName}",
+    "Zeige meine Nachbereitungen in ${applicationName}",
+    "Füge eine Notiz in ${applicationName} hinzu"
+  ],
+  "el": [
+    "Άνοιξε την κάρτα μου στο ${applicationName}",
+    "Εμφάνιση του κωδικού QR μου στο ${applicationName}",
+    "Εμφάνιση παρακολούθησης στο ${applicationName}",
+    "Προσθέστε μια σημείωση στο ${applicationName}"
+  ],
+  "en": [
+    "Open my card in ${applicationName}",
+    "Show my QR in ${applicationName}",
+    "Show follow-ups in ${applicationName}",
+    "Add a note in ${applicationName}"
+  ],
+  "es": [
+    "Abre mi tarjeta en ${applicationName}",
+    "Muestra mi QR en ${applicationName}",
+    "Muestra mis seguimientos en ${applicationName}",
+    "Añade una nota en ${applicationName}"
+  ],
+  "fi": [
+    "Avaa korttini ${applicationName}issa",
+    "Näytä QR-koodini ${applicationName}issa",
+    "Näytä jatkotoimet ${applicationName}issa",
+    "Lisää muistiinpano ${applicationName}iin"
+  ],
+  "fr": [
+    "Ouvre ma carte dans ${applicationName}",
+    "Affiche mon QR dans ${applicationName}",
+    "Affiche mes suivis dans ${applicationName}",
+    "Ajoute une note dans ${applicationName}"
+  ],
+  "gu": [
+    "${applicationName} માં મારું કાર્ડ ખોલો",
+    "${applicationName} માં મારો QR કોડ બતાવો",
+    "${applicationName} માં ફોલો-અપ્સ બતાવો",
+    "${applicationName} માં એક નોંધ ઉમેરો"
+  ],
+  "he": [
+    "פתח את הכרטיס שלי ב-${applicationName}",
+    "הצג את קוד ה-QR שלי ב-${applicationName}",
+    "הצג מעקבים ב-${applicationName}",
+    "הוסף הערה ב-${applicationName}"
+  ],
+  "hi": [
+    "${applicationName} में मेरा कार्ड खोलें",
+    "${applicationName} में मेरा QR कोड दिखाएँ",
+    "${applicationName} में फॉलो-अप दिखाएं",
+    "${applicationName} में एक नोट जोड़ें"
+  ],
+  "hr": [
+    "Otvori moju karticu u ${applicationName}-u",
+    "Prikaži moj QR kod u ${applicationName}-u",
+    "Prikaži praćenja u ${applicationName}-u",
+    "Dodajte bilješku u ${applicationName}"
+  ],
+  "hu": [
+    "Nyissa meg a kártyámat az ${applicationName} alkalmazásban",
+    "Mutasd meg a QR-kódomat az ${applicationName}-ban",
+    "Nyomon követések megjelenítése az ${applicationName} alkalmazásban",
+    "Jegyzet hozzáadása az ${applicationName} alkalmazásban"
+  ],
+  "id": [
+    "Buka kartu saya di ${applicationName}",
+    "Tunjukkan kode QR saya di ${applicationName}",
+    "Tampilkan tindak lanjut di ${applicationName}",
+    "Tambahkan catatan di ${applicationName}"
+  ],
+  "it": [
+    "Apri il mio biglietto in ${applicationName}",
+    "Mostra il mio QR in ${applicationName}",
+    "Mostra i follow-up in ${applicationName}",
+    "Aggiungi una nota in ${applicationName}"
+  ],
+  "ja": [
+    "${applicationName}で自分のカードを開いて",
+    "${applicationName}でQRコードを表示して",
+    "${applicationName}でフォローアップを表示して",
+    "${applicationName}でメモを追加して"
+  ],
+  "kn": [
+    "${applicationName} ನಲ್ಲಿ ನನ್ನ ಕಾರ್ಡ್ ತೆರೆಯಿರಿ",
+    "${applicationName} ನಲ್ಲಿ ನನ್ನ QR ಕೋಡ್ ತೋರಿಸಿ",
+    "${applicationName} ನಲ್ಲಿ ಫಾಲೋ-ಅಪ್‌ಗಳನ್ನು ತೋರಿಸಿ",
+    "${applicationName} ನಲ್ಲಿ ಟಿಪ್ಪಣಿಯನ್ನು ಸೇರಿಸಿ"
+  ],
+  "ko": [
+    "${applicationName}에서 내 명함 열어 줘",
+    "${applicationName}에서 QR 코드 보여 줘",
+    "${applicationName}에서 후속 연락 보여 줘",
+    "${applicationName}에서 메모 추가해 줘"
+  ],
+  "ml": [
+    "${applicationName}-ൽ എൻ്റെ കാർഡ് തുറക്കുക",
+    "${applicationName}-ൽ എൻ്റെ QR കോഡ് കാണിക്കുക",
+    "${applicationName}-ൽ ഫോളോ-അപ്പുകൾ കാണിക്കുക",
+    "${applicationName}-ൽ ഒരു കുറിപ്പ് ചേർക്കുക"
+  ],
+  "mr": [
+    "माझे कार्ड ${applicationName} मध्ये उघडा",
+    "${applicationName} मध्ये माझा QR कोड दाखवा",
+    "${applicationName} मध्ये फॉलो-अप दाखवा",
+    "${applicationName} मध्ये एक टीप जोडा"
+  ],
+  "ms": [
+    "Buka kad saya dalam ${applicationName}",
+    "Tunjukkan kod QR saya dalam ${applicationName}",
+    "Tunjukkan susulan dalam ${applicationName}",
+    "Tambahkan nota dalam ${applicationName}"
+  ],
+  "nl": [
+    "Open mijn kaart in ${applicationName}",
+    "Toon mijn QR-code in ${applicationName}",
+    "Toon mijn opvolgingen in ${applicationName}",
+    "Voeg een notitie toe in ${applicationName}"
+  ],
+  "no": [
+    "Åpne kortet mitt i ${applicationName}",
+    "Vis QR-koden min i ${applicationName}",
+    "Vis oppfølginger i ${applicationName}",
+    "Legg til en merknad i ${applicationName}"
+  ],
+  "or": [
+    "${applicationName} ରେ ମୋ କାର୍ଡ ଖୋଲ |",
+    "${applicationName} ରେ ମୋର QR କୋଡ୍ ଦେଖାନ୍ତୁ |",
+    "${applicationName} ରେ ଅନୁସରଣ ଦେଖାନ୍ତୁ |",
+    "${applicationName} ରେ ଏକ ନୋଟ୍ ଯୋଡନ୍ତୁ |"
+  ],
+  "pa": [
+    "${applicationName} ਵਿੱਚ ਮੇਰਾ ਕਾਰਡ ਖੋਲ੍ਹੋ",
+    "${applicationName} ਵਿੱਚ ਮੇਰਾ QR ਕੋਡ ਦਿਖਾਓ",
+    "${applicationName} ਵਿੱਚ ਫਾਲੋ-ਅੱਪ ਦਿਖਾਓ",
+    "${applicationName} ਵਿੱਚ ਇੱਕ ਨੋਟ ਸ਼ਾਮਲ ਕਰੋ"
+  ],
+  "pl": [
+    "Otwórz moją kartę w ${applicationName}",
+    "Pokaż mój kod QR w ${applicationName}",
+    "Pokaż kontynuacje w ${applicationName}",
+    "Dodaj notatkę w ${applicationName}"
+  ],
+  "pt": [
+    "Abra meu cartão no ${applicationName}",
+    "Mostre meu QR no ${applicationName}",
+    "Mostre meus acompanhamentos no ${applicationName}",
+    "Adicione uma nota no ${applicationName}"
+  ],
+  "ro": [
+    "Deschide cardul meu în ${applicationName}",
+    "Afișați codul meu QR în ${applicationName}",
+    "Afișați urmăririle în ${applicationName}",
+    "Adăugați o notă în ${applicationName}"
+  ],
+  "ru": [
+    "Откройте мою карту в ${applicationName}",
+    "Покажите мой QR-код в ${applicationName}",
+    "Показать последующие действия в ${applicationName}",
+    "Добавить заметку в ${applicationName}"
+  ],
+  "sk": [
+    "Otvorte moju kartu v ${applicationName}",
+    "Ukáž môj QR kód v ${applicationName}",
+    "Zobraziť sledovanie v ${applicationName}",
+    "Pridajte poznámku v ${applicationName}"
+  ],
+  "sl": [
+    "Odpri mojo kartico v ${applicationName}",
+    "Prikaži mojo kodo QR v ${applicationName}",
+    "Prikaži spremljanje v ${applicationName}",
+    "Dodajte opombo v ${applicationName}"
+  ],
+  "sv": [
+    "Öppna mitt kort i ${applicationName}",
+    "Visa min QR-kod i ${applicationName}",
+    "Visa uppföljningar i ${applicationName}",
+    "Lägg till en anteckning i ${applicationName}"
+  ],
+  "ta": [
+    "${applicationName} இல் எனது கார்டைத் திறக்கவும்",
+    "${applicationName} இல் எனது QR குறியீட்டைக் காட்டு",
+    "${applicationName} இல் பின்தொடர்தல்களைக் காட்டு",
+    "${applicationName} இல் குறிப்பைச் சேர்க்கவும்"
+  ],
+  "te": [
+    "నా కార్డ్‌ని ${applicationName}లో తెరవండి",
+    "${applicationName}లో నా QR కోడ్‌ని చూపించు",
+    "${applicationName}లో ఫాలో-అప్‌లను చూపండి",
+    "${applicationName}లో గమనికను జోడించండి"
+  ],
+  "th": [
+    "เปิดการ์ดของฉันใน ${applicationName}",
+    "แสดงรหัส QR ของฉันใน ${applicationName}",
+    "แสดงการติดตามผลใน ${applicationName}",
+    "เพิ่มบันทึกใน ${applicationName}"
+  ],
+  "tr": [
+    "Kartımı ${applicationName}'ta aç",
+    "QR kodumu ${applicationName}'ta göster",
+    "Takipleri ${applicationName}'ta göster",
+    "${applicationName}'a not ekleme"
+  ],
+  "uk": [
+    "Відкрийте мою картку в ${applicationName}",
+    "Показати мій QR-код у ${applicationName}",
+    "Показати подальші дії в ${applicationName}",
+    "Додайте примітку в ${applicationName}"
+  ],
+  "ur": [
+    "${applicationName} میں میرا کارڈ کھولیں۔",
+    "${applicationName} میں میرا QR کوڈ دکھائیں۔",
+    "${applicationName} میں فالو اپس دکھائیں۔",
+    "${applicationName} میں ایک نوٹ شامل کریں۔"
+  ],
+  "vi": [
+    "Mở thẻ của tôi trong ${applicationName}",
+    "Hiển thị mã QR của tôi trong ${applicationName}",
+    "Hiển thị các lượt theo dõi trong ${applicationName}",
+    "Thêm ghi chú trong ${applicationName}"
+  ],
+  "zh-Hans": [
+    "在${applicationName}中打开我的名片",
+    "在${applicationName}中显示我的二维码",
+    "在${applicationName}中显示跟进事项",
+    "在${applicationName}中添加备注"
+  ],
+  "zh-Hant": [
+    "在 ${applicationName} 中開啟我的卡",
+    "在 ${applicationName} 中顯示我的二維碼",
+    "在 ${applicationName} 中顯示後續內容",
+    "在 ${applicationName} 中加入註釋"
+  ]
 }

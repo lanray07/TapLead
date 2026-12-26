@@ -88,6 +88,7 @@ jobs:
           xcodebuild -project TapLead.xcodeproj -scheme TapLead \
             "${TEST_SELECTION[@]}" \
             -skip-testing:TapLeadNativeTests/PurchaseLoadingTests \
+            -skip-testing:TapLeadUITests/StoreCaptureTests \
             -skip-testing:TapLeadUITests/ProPurchaseUITests \
             -destination "platform=iOS Simulator,id=$SIMULATOR_ID" -derivedDataPath DerivedData \
             -parallel-testing-enabled NO -resultBundlePath artifacts/UI.xcresult CODE_SIGNING_ALLOWED=NO \

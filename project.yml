@@ -30,7 +30,7 @@ targets:
       path: iOS/Info.plist
       properties:
         CFBundleDisplayName: TapLead
-        CFBundleLocalizations: [en, es, fr, de, it, pt, nl, ja, ko, zh-Hans]
+        CFBundleLocalizations: [en, ar, bn, ca, cs, da, de, el, es, fi, fr, gu, he, hi, hr, hu, id, it, ja, kn, ko, ml, mr, ms, nl, "no", or, pa, pl, pt, ro, ru, sk, sl, sv, ta, te, th, tr, uk, ur, vi, zh-Hans, zh-Hant]
         UILaunchScreen: {}
         TapLeadAPIURL: ''
         TapLeadProfileURL: ''
@@ -55,7 +55,7 @@ targets:
       path: iOS/WidgetInfo.plist
       properties:
         CFBundleDisplayName: TapLead
-        CFBundleLocalizations: [en, es, fr, de, it, pt, nl, ja, ko, zh-Hans]
+        CFBundleLocalizations: [en, ar, bn, ca, cs, da, de, el, es, fi, fr, gu, he, hi, hr, hu, id, it, ja, kn, ko, ml, mr, ms, nl, "no", or, pa, pl, pt, ro, ru, sk, sl, sv, ta, te, th, tr, uk, ur, vi, zh-Hans, zh-Hant]
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     entitlements:

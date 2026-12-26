@@ -1,0 +1,43 @@
+name: Localized native captures
+on:
+  push:
+    branches: [codex/global-storefront]
+    paths: ['iOS/UITests/StoreCaptureTests.swift', '.github/workflows/capture.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: macos-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci-xcodegen.sh
+      - run: |
+          xcodegen generate
+          python3 scripts/select-simulator.py >> "$GITHUB_ENV"
+      - run: |
+          set -o pipefail
+          args=()
+          for ((i=11*${{ matrix.batch }};i<11*(1+${{ matrix.batch }});i++)); do
+            args+=("-only-testing:TapLeadUITests/StoreCaptureTests/test$(printf '%02d' "$i")")
+          done
+          xcrun simctl bootstatus "$SIMULATOR_ID" -b
+          xcodebuild -project TapLead.xcodeproj -scheme TapLead "${args[@]}" \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_ID" -parallel-testing-enabled NO \
+            -resultBundlePath Screens.xcresult CODE_SIGNING_ALLOWED=NO test 2>&1 | tee capture.log
+      - if: always()
+        run: |
+          mkdir -p captures
+          cp capture.log captures/ || true
+          xcrun xcresulttool export attachments --path Screens.xcresult --output-path captures/screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-${{ matrix.batch }}
+          path: captures/
+
