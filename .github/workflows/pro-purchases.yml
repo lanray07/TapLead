@@ -31,7 +31,7 @@ jobs:
     runs-on: macos-15-intel
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
-    timeout-minutes: 30
+    timeout-minutes: 65
     strategy:
       fail-fast: false
       matrix:
@@ -55,6 +55,9 @@ jobs:
           PY
           python3 scripts/select-storekit-simulator.py >> "$GITHUB_ENV"
       - run: xcodegen generate
+      - name: Boot simulator before the test session
+        run: |
+          xcrun simctl bootstatus "$SIMULATOR_ID" -b
       - name: Test real StoreKit catalog with expired session and fresh guest UI
         run: |
           mkdir -p artifacts

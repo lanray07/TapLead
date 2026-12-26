@@ -26,7 +26,7 @@ for runtime,values in devices.items():
         supported.append((version,runtime,candidates))
 if not supported:
     raise SystemExit('No compatible local StoreKit simulator is installed. StoreKit tests were NOT run.')
-version,runtime,candidates=max(supported,key=lambda row:(row[0]==(26,1),row[0]))
+version,runtime,candidates=max(supported,key=lambda row:row[0])
 device=next((d for d in candidates if '11-inch' in d['name'] and 'M4' in d['name']),None)
 device=device or next((d for d in candidates if 'Pro' in d['name']),candidates[0])
 print('Local StoreKit test device: '+device['name']+' '+runtime,file=sys.stderr)
