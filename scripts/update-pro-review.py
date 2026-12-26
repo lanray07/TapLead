@@ -80,8 +80,16 @@ for sub_id, product_id, prefix in [
     assert len(note) <= 4000
     api('/v1/subscriptions/' + sub_id, 'PATCH', {'data': {'type': 'subscriptions', 'id': sub_id, 'attributes': {'reviewNote': note}}})
     assert api('/v1/subscriptions/' + sub_id)['data']['attributes']['reviewNote'] == note
-    saved = picture(sub_id)
-    report['subscriptions'].append({'id': sub_id, 'product_id': product_id, 'review_note': note, 'screenshot_id': saved['id'], 'checksum': MD5, 'delivery': saved['attributes']['assetDeliveryState']})
+    try:
+        saved = picture(sub_id)
+    except RuntimeError as exc:
+        if 'HTTP 409: You cannot delete this asset' not in str(exc):raise
+        saved=api('/v1/subscriptions/'+sub_id+'/appStoreReviewScreenshot')['data']
+        assert saved['attributes']['sourceFileChecksum']==OLD_MD5
+        note=note.split('The screenshot shows')[0]+'The existing review image illustrates the Creator theme included with Pro.'
+        api('/v1/subscriptions/'+sub_id,'PATCH',{'data':{'type':'subscriptions','id':sub_id,'attributes':{'reviewNote':note}}})
+        print('Apple locked the existing image',sub_id,flush=True)
+    report['subscriptions'].append({'id': sub_id, 'product_id': product_id, 'review_note': note, 'screenshot_id': saved['id'], 'checksum': saved['attributes']['sourceFileChecksum'], 'delivery': saved['attributes']['assetDeliveryState']})
     Path('artifacts/storefront').mkdir(parents=True, exist_ok=True)
     Path('artifacts/storefront/pro-review-verification.json').write_text(json.dumps(report, indent=2) + '\n')
     print('Saved and verified Pro review metadata:', product_id, flush=True)
