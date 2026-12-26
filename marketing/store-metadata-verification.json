@@ -1,12 +1,6 @@
 {
-  "workflow": "https://github.com/lanray07/TapLead/actions/runs/38037913647",
+  "workflow": "https://github.com/lanray07/TapLead/actions/runs/52003098680",
   "verified_localizations": [
-    {
-      "locale": "en-GB",
-      "copy_locale": "en-GB",
-      "info_localization_id": "a894d23e-40df-408a-a87b-086f1e4a77b2",
-      "version_localization_id": "bbe8eb88-8049-4055-b7b5-1de588607fb9"
-    },
     {
       "locale": "ar-SA",
       "copy_locale": "ar-SA",
@@ -26,24 +20,6 @@
       "version_localization_id": "31db9b12-0fff-48a5-a268-7bb42bc0cf22"
     },
     {
-      "locale": "zh-Hans",
-      "copy_locale": "zh-Hans",
-      "info_localization_id": "abe0c35a-5e81-49aa-85c4-4ef75bf7979b",
-      "version_localization_id": "84eddbd6-2308-474d-b761-747589b4a9da"
-    },
-    {
-      "locale": "zh-Hant",
-      "copy_locale": "zh-Hant",
-      "info_localization_id": "f253d339-90cc-4cd6-b200-ca2f3848eb6e",
-      "version_localization_id": "e3fa7540-b5a4-4828-b817-337af2367420"
-    },
-    {
-      "locale": "hr",
-      "copy_locale": "hr",
-      "info_localization_id": "6a1f6be3-6b34-442d-83dc-bd044850a4e0",
-      "version_localization_id": "5a4691a5-49ef-4467-86ca-4d32a47b1ac1"
-    },
-    {
       "locale": "cs",
       "copy_locale": "cs",
       "info_localization_id": "2d280dde-5195-488a-a82a-9e1043be155f",
@@ -56,24 +32,6 @@
       "version_localization_id": "9f5f1c1f-7904-4680-ac5b-616b3c4250bc"
     },
     {
-      "locale": "nl-NL",
-      "copy_locale": "nl-NL",
-      "info_localization_id": "768f5b8f-7165-4969-90d8-223248eb926e",
-      "version_localization_id": "c5f6bf20-5f4e-40d4-8877-1213e2d1fe4e"
-    },
-    {
-      "locale": "fi",
-      "copy_locale": "fi",
-      "info_localization_id": "4155f6bf-7e1c-41f9-a366-22fbe3bf40d5",
-      "version_localization_id": "1da7718b-3d86-4b5e-a017-65e7f3706726"
-    },
-    {
-      "locale": "fr-FR",
-      "copy_locale": "fr-FR",
-      "info_localization_id": "0f4c2724-cecd-46dc-a5ce-1e314b8cb8d8",
-      "version_localization_id": "4a7113eb-bd55-463f-9f4f-58c23f6a426d"
-    },
-    {
       "locale": "de-DE",
       "copy_locale": "de-DE",
       "info_localization_id": "8bc73c47-c176-433d-b3e6-a068a2a591a3",
@@ -84,6 +42,60 @@
       "copy_locale": "el",
       "info_localization_id": "3ff72204-c8b9-47a4-9114-6a5ea25c415c",
       "version_localization_id": "5c60cecd-685c-4370-a4be-65bcbe22e394"
+    },
+    {
+      "locale": "en-AU",
+      "copy_locale": "en-AU",
+      "info_localization_id": "c7283352-e9e0-4ef6-bfcb-37b086f9ff22",
+      "version_localization_id": "fee31947-6be1-4309-ba79-8e62a89b7ae8"
+    },
+    {
+      "locale": "en-CA",
+      "copy_locale": "en-CA",
+      "info_localization_id": "517988a8-cb03-465f-ae47-522f362d54e0",
+      "version_localization_id": "68251377-71ce-4dd8-9872-c435cc5d64c1"
+    },
+    {
+      "locale": "en-GB",
+      "copy_locale": "en-GB",
+      "info_localization_id": "a894d23e-40df-408a-a87b-086f1e4a77b2",
+      "version_localization_id": "bbe8eb88-8049-4055-b7b5-1de588607fb9"
+    },
+    {
+      "locale": "en-US",
+      "copy_locale": "en-US",
+      "info_localization_id": "d182ec39-2622-4125-9f5c-0ec0b4594cb6",
+      "version_localization_id": "209e32fa-d855-4868-b16c-7c98dfa0e11c"
+    },
+    {
+      "locale": "es-ES",
+      "copy_locale": "es-ES",
+      "info_localization_id": "49450527-d4d5-4d8a-93b5-19795e71c46f",
+      "version_localization_id": "4eec72e4-2dc9-4b26-8b59-574f3502d30c"
+    },
+    {
+      "locale": "es-MX",
+      "copy_locale": "es-MX",
+      "info_localization_id": "995544e5-79aa-4974-a432-6159fee321f1",
+      "version_localization_id": "0f987ff7-87d4-4bf6-b85f-8a399f8ec720"
+    },
+    {
+      "locale": "fi",
+      "copy_locale": "fi",
+      "info_localization_id": "4155f6bf-7e1c-41f9-a366-22fbe3bf40d5",
+      "version_localization_id": "1da7718b-3d86-4b5e-a017-65e7f3706726"
+    },
+    {
+      "locale": "fr-CA",
+      "copy_locale": "fr-CA",
+      "info_localization_id": "2fb31c8c-4afd-4324-879a-7320b4453089",
+      "version_localization_id": "b0b38c75-51d9-4465-a996-e02ecd8eceaf"
+    },
+    {
+      "locale": "fr-FR",
+      "copy_locale": "fr-FR",
+      "info_localization_id": "0f4c2724-cecd-46dc-a5ce-1e314b8cb8d8",
+      "version_localization_id": "4a7113eb-bd55-463f-9f4f-58c23f6a426d"
     },
     {
       "locale": "gu-IN",
@@ -102,6 +114,12 @@
       "copy_locale": "hi",
       "info_localization_id": "9f6213e7-5d26-414a-bf7a-649d7f42d1ad",
       "version_localization_id": "2f94bf47-c6be-4a3c-bf48-40481369a76e"
+    },
+    {
+      "locale": "hr",
+      "copy_locale": "hr",
+      "info_localization_id": "6a1f6be3-6b34-442d-83dc-bd044850a4e0",
+      "version_localization_id": "5a4691a5-49ef-4467-86ca-4d32a47b1ac1"
     },
     {
       "locale": "hu",
@@ -140,12 +158,6 @@
       "version_localization_id": "5d9adb4e-d77d-4a00-96aa-2c130151c8d1"
     },
     {
-      "locale": "ms",
-      "copy_locale": "ms",
-      "info_localization_id": "a9f017c1-a881-4543-b3c6-648c0ef60bf7",
-      "version_localization_id": "65d0ac27-cdc8-4896-996b-d29edad2cbb7"
-    },
-    {
       "locale": "ml-IN",
       "copy_locale": "ml",
       "info_localization_id": "7e7eadc2-00b8-41f5-a573-11f3fe592771",
@@ -158,6 +170,18 @@
       "version_localization_id": "897dd730-60e8-4a47-b78b-51af934e964c"
     },
     {
+      "locale": "ms",
+      "copy_locale": "ms",
+      "info_localization_id": "a9f017c1-a881-4543-b3c6-648c0ef60bf7",
+      "version_localization_id": "65d0ac27-cdc8-4896-996b-d29edad2cbb7"
+    },
+    {
+      "locale": "nl-NL",
+      "copy_locale": "nl-NL",
+      "info_localization_id": "768f5b8f-7165-4969-90d8-223248eb926e",
+      "version_localization_id": "c5f6bf20-5f4e-40d4-8877-1213e2d1fe4e"
+    },
+    {
       "locale": "no",
       "copy_locale": "no",
       "info_localization_id": "18e15052-cd59-47a5-b44d-fcf0d7058a50",
@@ -168,6 +192,12 @@
       "copy_locale": "or",
       "info_localization_id": "e6cfe266-a484-4871-a457-749dc129f48b",
       "version_localization_id": "092bdb5f-56f8-4209-a177-b634f304bad0"
+    },
+    {
+      "locale": "pa-IN",
+      "copy_locale": "pa",
+      "info_localization_id": "76b7547d-3280-468e-93be-0419a17ed813",
+      "version_localization_id": "9f89ce49-2195-40a1-b76e-7283bdb724d0"
     },
     {
       "locale": "pl",
@@ -186,12 +216,6 @@
       "copy_locale": "pt-PT",
       "info_localization_id": "6b254a54-6b78-4004-8321-0179ee29a75d",
       "version_localization_id": "871a4f01-7b28-4517-b817-a7b1c37e1414"
-    },
-    {
-      "locale": "pa-IN",
-      "copy_locale": "pa",
-      "info_localization_id": "76b7547d-3280-468e-93be-0419a17ed813",
-      "version_localization_id": "9f89ce49-2195-40a1-b76e-7283bdb724d0"
     },
     {
       "locale": "ro",
@@ -216,18 +240,6 @@
       "copy_locale": "sl",
       "info_localization_id": "2f590f54-805d-4e31-82dd-24c289f0eba5",
       "version_localization_id": "7bec72c7-bd2f-4adb-b35a-ab1e90bc2363"
-    },
-    {
-      "locale": "es-MX",
-      "copy_locale": "es-MX",
-      "info_localization_id": "995544e5-79aa-4974-a432-6159fee321f1",
-      "version_localization_id": "0f987ff7-87d4-4bf6-b85f-8a399f8ec720"
-    },
-    {
-      "locale": "es-ES",
-      "copy_locale": "es-ES",
-      "info_localization_id": "49450527-d4d5-4d8a-93b5-19795e71c46f",
-      "version_localization_id": "4eec72e4-2dc9-4b26-8b59-574f3502d30c"
     },
     {
       "locale": "sv",
@@ -278,29 +290,16 @@
       "version_localization_id": "8fa557e1-c1b9-42de-badd-6e84f4f1b17d"
     },
     {
-      "locale": "en-AU",
-      "copy_locale": "en-AU",
-      "info_localization_id": "c7283352-e9e0-4ef6-bfcb-37b086f9ff22",
-      "version_localization_id": "fee31947-6be1-4309-ba79-8e62a89b7ae8"
+      "locale": "zh-Hans",
+      "copy_locale": "zh-Hans",
+      "info_localization_id": "abe0c35a-5e81-49aa-85c4-4ef75bf7979b",
+      "version_localization_id": "84eddbd6-2308-474d-b761-747589b4a9da"
     },
     {
-      "locale": "en-CA",
-      "copy_locale": "en-CA",
-      "info_localization_id": "517988a8-cb03-465f-ae47-522f362d54e0",
-      "version_localization_id": "68251377-71ce-4dd8-9872-c435cc5d64c1"
-    },
-    {
-      "locale": "en-US",
-      "copy_locale": "en-US",
-      "info_localization_id": "d182ec39-2622-4125-9f5c-0ec0b4594cb6",
-      "version_localization_id": "209e32fa-d855-4868-b16c-7c98dfa0e11c"
-    },
-    {
-      "locale": "fr-CA",
-      "copy_locale": "fr-CA",
-      "info_localization_id": "2fb31c8c-4afd-4324-879a-7320b4453089",
-      "version_localization_id": "b0b38c75-51d9-4465-a996-e02ecd8eceaf"
+      "locale": "zh-Hant",
+      "copy_locale": "zh-Hant",
+      "info_localization_id": "f253d339-90cc-4cd6-b200-ca2f3848eb6e",
+      "version_localization_id": "e3fa7540-b5a4-4828-b817-337af2367420"
     }
-  ],
-  "errors": []
+  ]
 }

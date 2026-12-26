@@ -2,6 +2,11 @@ name: TapLead localized screenshot upload
 on:
   workflow_dispatch:
     inputs:
+      placement:
+        type: choice
+        options: [screenshots, creatives]
+        default: screenshots
+        required: true
       locale:
         description: Export locale key, or all
         type: string
@@ -10,12 +15,12 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: taplead-storefront-screenshots
+  group: taplead-storefront-${{ inputs.placement }}
   cancel-in-progress: false
 jobs:
   screenshots:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,15 +32,25 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p artifacts/storefront-export
-          gh release download storefront-assets-2026-10-10 --repo lanray07/TapLead --pattern 'TapLead-storefront-all-50-locales.zip' --dir artifacts
-          python -m zipfile -e artifacts/TapLead-storefront-all-50-locales.zip artifacts/storefront-export
+          if [ "${{ inputs.locale == 'en-GB' }}" = "true" ]; then
+            cp -r marketing/pilot/en-GB artifacts/storefront-export/
+            cp marketing/pilot/manifest.json marketing/localized-assets/manifest.json
+            exit 0
+          fi
+          gh release download storefront-commitments-b47145f --repo lanray07/TapLead --pattern 'TapLead-commitments-50.zip' --dir artifacts
+          python -m zipfile -e artifacts/TapLead-commitments-50.zip artifacts/storefront-export
       - name: Upload exact locale screenshots and retain matching assets
         env:
           APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
           APP_STORE_CONNECT_API_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_API_PRIVATE_KEY }}
           TAPLEAD_ASSET_LOCALE: ${{ inputs.locale }}
-        run: python scripts/store-screenshots.py
+        run: |
+          if [ '${{ inputs.placement }}' = 'creatives' ]; then
+            python scripts/store-creatives.py
+          else
+            python scripts/store-screenshots.py
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

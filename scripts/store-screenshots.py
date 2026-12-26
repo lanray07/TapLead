@@ -1,8 +1,4 @@
-"""Upload the exact exported screenshots to Apple; retain correct existing assets.
-Duo's display type was read from this app's saved Apple API collections.
-Only allowlisted empty reservations from this uploader may be recreated.
-No delivered asset deletion, binary upload, subscription change or submission.
-"""
+"""Replace the verified previous TapLead set incrementally, preserving unknown assets."""
 import hashlib,json,urllib.request,urllib.parse,urllib.error,importlib.util,os,time
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from pathlib import Path
@@ -16,6 +12,8 @@ localizations=json.loads(Path('marketing/store-metadata-verification.json').read
 placements={'APP_IPHONE_DUO':('duo-inner','duo-outer'),'APP_IPHONE_61':('iphone-medium',)}
 failed_reservations={x['id']:x for x in json.loads(Path('marketing/pending-upload-reservations.json').read_text())}
 
+previous=json.loads(Path('marketing/store-screenshot-verification.json').read_text())
+prior={(row['copy_locale'],group['display_type']):{img['id']:img['checksum'] for img in group['screenshots']} for row in previous['locales'] for group in row['sets']}
 def verified_picture(picture_id,asset):
     for attempt in range(30):
         picture=api('/v1/appScreenshots/'+picture_id+'?fields[appScreenshots]=fileName,sourceFileChecksum,assetDeliveryState')['data']
@@ -62,12 +60,23 @@ def locale_upload(localization):
         else:collection=api('/v1/appScreenshotSets','POST',{'data':{'type':'appScreenshotSets','attributes':{'screenshotDisplayType':display},'relationships':{'appStoreVersionLocalization':{'data':{'type':'appStoreVersionLocalizations','id':localization['version_localization_id']}}}}})['data']
         pictures=listing('/v1/appScreenshotSets/'+collection['id']+'/appScreenshots?limit=200')
         expected_hashes={x['md5'] for x in expected}
+        assert len(expected_hashes)==len(expected)==(8 if display=='APP_IPHONE_DUO' else 4)
+        for asset in expected:
+            assert hashlib.sha256((ROOT/asset['file']).read_bytes()).hexdigest()==asset['sha256']
+        obsolete=[]
         for existing in pictures:
             a=existing['attributes'];checksum=a.get('sourceFileChecksum')
-            assert checksum in expected_hashes or not checksum, 'Unexpected existing screenshot; preserve it for inspection: '+locale
+            if checksum in expected_hashes:continue
+            if not checksum and a['fileName'].startswith('commitments-'+locale+'__'):continue
+            assert checksum and prior[locale,display].get(existing['id'])==checksum, 'Unrecognized image, kept '+locale
+            obsolete.append(existing)
+        def remove_old():
+            picture=obsolete.pop(0)
+            api('/v1/appScreenshots/'+picture['id'],'DELETE')
+            pictures.remove(picture)
         saved=[]
         for asset in expected:
-            name=locale+'__'+Path(asset['file']).name
+            name='commitments-'+locale+'__'+Path(asset['file']).name
             matches=[p for p in pictures if p['attributes'].get('sourceFileChecksum')==asset['md5']]
             assert len(matches)<=1,'Duplicate screenshot checksum: '+locale
             if matches:picture=matches[0]
@@ -87,18 +96,31 @@ def locale_upload(localization):
                         picture=None
                 else:picture=None
                 if picture is None:
+                    if len(pictures)>=10:remove_old()
                     size=(ROOT/asset['file']).stat().st_size
                     picture=api('/v1/appScreenshots','POST',{'data':{'type':'appScreenshots','attributes':{'fileName':name,'fileSize':size},'relationships':{'appScreenshotSet':{'data':{'type':'appScreenshotSets','id':collection['id']}}}}})['data']
                     print('Reserved screenshot operation count:',locale,len(picture['attributes'].get('uploadOperations') or []),flush=True)
             finished=finish_picture(picture,asset)
+            if picture not in pictures:pictures.append(picture)
+            if obsolete:remove_old()
             assert finished['attributes'].get('sourceFileChecksum')==asset['md5'],'Checksum read-back mismatch'
             saved.append({'id':finished['id'],'file':asset['file'],'checksum':asset['md5'],'delivery':finished['attributes'].get('assetDeliveryState')})
+        while obsolete:remove_old()
+        ids=[x['id'] for x in saved]
+        url='/v1/appScreenshotSets/'+collection['id']
+        actual=listing(url+'/appScreenshots?limit=200')
+        assert set(ids)=={x['id'] for x in actual}
+        if ids!=[x['id'] for x in actual]:
+            api(url+'/relationships/appScreenshots','PATCH',{'data':[{'type':'appScreenshots','id':x} for x in ids]})
+            actual=listing(url+'/appScreenshots?limit=200')
+        assert ids==[x['id'] for x in actual]
         result['sets'].append({'id':collection['id'],'display_type':display,'screenshots':saved})
     print('Uploaded or retained exact screenshots:',locale,flush=True)
     return result
 
 if __name__=='__main__':
     assert api('/v1/apps/'+APP)['data']['attributes']['bundleId']=='com.TapLead.app'
+    assert api('/v1/appStoreVersions/'+previous['version_id'])['data']['attributes']['appStoreState'] in {'REJECTED','METADATA_REJECTED','PREPARE_FOR_SUBMISSION','DEVELOPER_REJECTED'}
     report={'app_id':APP,'locales':[],'errors':[]}
     selected=os.environ.get('TAPLEAD_ASSET_LOCALE','all')
     assert selected=='all' or any(x['copy_locale']==selected for x in localizations),'Unknown locale selection'
@@ -110,4 +132,4 @@ if __name__=='__main__':
             except Exception as error:report['errors'].append({'locale':locale,'message':str(error)});print('Needs attention:',locale,str(error),flush=True)
             Path('artifacts/storefront').mkdir(parents=True,exist_ok=True)
             Path('artifacts/storefront/screenshot-upload-report.json').write_text(json.dumps(report,indent=2)+'\n')
-    if report['errors']:raise SystemExit('Some screenshots need attention; existing assets were preserved.')
+    if report['errors']:raise SystemExit('Check the partial report and retry incomplete sets.')
