@@ -1453,6 +1453,72 @@
         }
       }
     },
+    "Add a connection to record your first commitment.": {
+      "comment": "Public UI copy. Non-English translations are machine-assisted with agent corrections; human language review is pending. See docs/LOCALISATION.md.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fügen Sie einen Kontakt hinzu, um Ihre erste Zusage zu erfassen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a connection to record your first commitment."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade un contacto para registrar tu primer compromiso."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez un contact pour enregistrer votre premier engagement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi un contatto per registrare il primo impegno."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連絡先を追加して最初の約束を記録しましょう。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연락처를 추가하고 첫 약속을 기록하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voeg een contact toe om je eerste afspraak vast te leggen."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicione um contato para registrar seu primeiro compromisso."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加联系人，记录第一项承诺。"
+          }
+        }
+      }
+    },
     "Add a demo persona": {
       "comment": "Public UI copy. Non-English translations are machine-assisted with agent corrections; human language review is pending. See docs/LOCALISATION.md.",
       "extractionState": "manual",
@@ -7587,6 +7653,72 @@
           "stringUnit": {
             "state": "translated",
             "value": "确定删除此联系人及其备注吗？"
+          }
+        }
+      }
+    },
+    "Delete this connection, its notes and its commitments?": {
+      "comment": "Public UI copy. Non-English translations are machine-assisted with agent corrections; human language review is pending. See docs/LOCALISATION.md.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Kontakt samt Notizen und Zusagen löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this connection, its notes and its commitments?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar este contacto, sus notas y sus compromisos?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer ce contact, ses notes et ses engagements ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminare il contatto, le sue note e i suoi impegni?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この連絡先と関連するメモや約束を削除しますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 연락처와 관련 메모 및 약속을 삭제할까요?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit contact met alle notities en afspraken verwijderen?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluir este contato, suas notas e seus compromissos?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除此联系人及相关笔记和承诺？"
           }
         }
       }
@@ -21643,6 +21775,72 @@
           "stringUnit": {
             "state": "translated",
             "value": "退出登录"
+          }
+        }
+      }
+    },
+    "Signing out removes your commitments from this device. Export a copy first to keep them.": {
+      "comment": "Public UI copy. Non-English translations are machine-assisted with agent corrections; human language review is pending. See docs/LOCALISATION.md.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Abmelden werden Ihre Zusagen von diesem Gerät entfernt. Exportieren Sie vorher eine Kopie, um sie zu behalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signing out removes your commitments from this device. Export a copy first to keep them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al cerrar sesión se borran los compromisos del dispositivo. Exporta una copia antes para conservarlos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La déconnexion efface vos engagements de cet appareil. Exportez une copie au préalable pour les conserver."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se esci, gli impegni verranno rimossi dal dispositivo. Prima esporta una copia per conservarli."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サインアウトすると、この端末から約束が削除されます。残すには先にコピーを書き出してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로그아웃하면 이 기기에서 약속이 삭제됩니다. 보관하려면 먼저 사본을 내보내세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als je uitlogt, worden je afspraken van dit apparaat verwijderd. Exporteer eerst een kopie om ze te bewaren."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sair remove seus compromissos deste dispositivo. Exporte uma cópia antes de sair para mantê-los."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出登录会从本设备移除承诺。如需保留，请先导出副本。"
           }
         }
       }

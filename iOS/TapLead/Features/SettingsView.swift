@@ -7,18 +7,34 @@ struct SettingsView:View {
     @State private var auth=false
     @State private var paywall=false
     @State private var deleting=false
+    @State private var confirmSignOut = false
     @State private var exportURL:URL?
     var body:some View {
         Form {
             if store.demo{Section{DemoBanner()}}
-            Section("Your account") {if store.authenticated{Button("Sign out"){Task{await store.signOut()}}}else{Button("Sign in or create an account"){auth=true}};Button("TapLead Pro"){paywall=true}}
+            Section("Your account") {if store.authenticated{Button("Sign out") {
+                if store.commitments.isEmpty { Task { await store.signOut() } }
+                else { confirmSignOut = true }
+            }}else{Button("Sign in or create an account"){auth=true}};Button("TapLead Pro"){paywall=true}}
             Section("Your data, your choice") {Text("Private contact fields stay out of public profiles and vCards. Anonymous views never identify visitors. Voice recognition runs on device; raw recordings are not retained.").font(.subheadline);Button("Export my data"){exportData()};if let exportURL{ShareLink(item:exportURL){Label("Share data export",systemImage:"square.and.arrow.up")}};if store.authenticated{Button("Delete account",role:.destructive){deleting=true}}}
-            Section("Sync") {Text(store.authenticated ? store.syncMessage:String(localized:"Your cards and notes are saved on this iPhone."));Text("Native notes can be captured offline. Public profiles, publication, AI and cloud sync require internet.").font(.caption).foregroundStyle(.secondary);Button("Sync now"){Task{await store.synchronize()}}.disabled(!store.authenticated || store.syncing)}
+            Section("Sync") {Text("Commitments").font(.headline);Text("Private records on this device. Not synced or confirmed by the other person.").font(.caption).foregroundStyle(.secondary);Text(store.authenticated ? store.syncMessage:String(localized:"Your cards and notes are saved on this iPhone."));Text("Native notes can be captured offline. Public profiles, publication, AI and cloud sync require internet.").font(.caption).foregroundStyle(.secondary);Button("Sync now"){Task{await store.synchronize()}}.disabled(!store.authenticated || store.syncing)}
             Section("About TapLead") {Text("Tap. Connect. Convert.");policyLink("Privacy policy",key:"TapLeadPrivacyURL");policyLink("Terms of use",key:"TapLeadTermsURL");Text("Version 1.0 Â· Business / Productivity").font(.caption).foregroundStyle(.secondary)}
-        }.navigationTitle("Settings").sheet(isPresented:$auth){AuthView()}.sheet(isPresented:$paywall){PaywallView()}.confirmationDialog("Permanently delete your account, cards and leads?",isPresented:$deleting,titleVisibility:.visible){Button("Delete account",role:.destructive){Task{do{try await store.deleteAccount()}catch{store.error=error.localizedDescription}}}}message:{Text("Deleting your account does not cancel your App Store subscription. Manage subscriptions in your Apple account.")}
+        }
+        .confirmationDialog("Signing out removes your commitments from this device. Export a copy first to keep them.", isPresented: $confirmSignOut, titleVisibility: .visible) {
+            Button("Export my data") { exportData() }
+            Button("Sign out", role: .destructive) { Task { await store.signOut() } }
+            Button("Cancel", role: .cancel) {}
+        }
+        .onChange(of: store.authenticated) { _, _ in clearExport() }
+        .onDisappear { clearExport() }
+        .navigationTitle("Settings").sheet(isPresented:$auth){AuthView()}.sheet(isPresented:$paywall){PaywallView()}.confirmationDialog("Permanently delete your account, cards and leads?",isPresented:$deleting,titleVisibility:.visible){Button("Delete account",role:.destructive){Task{do{try await store.deleteAccount()}catch{store.error=error.localizedDescription}}}}message:{Text("Deleting your account does not cancel your App Store subscription. Manage subscriptions in your Apple account.")}
     }
     @ViewBuilder func policyLink(_ label:LocalizedStringKey,key:String)->some View {if let raw=Bundle.main.object(forInfoDictionaryKey:key) as? String,let url=URL(string:raw),url.scheme=="https"{Link(label,destination:url)}else{Text(label).foregroundStyle(.secondary)}}
-    func exportData(){do{let url=URL.temporaryDirectory.appendingPathComponent("TapLead-export.json");try JSONEncoder().encode(store.snapshot).write(to:url,options:[.atomic,.completeFileProtection]);exportURL=url}catch{store.error=error.localizedDescription}}
+    private func clearExport() {
+        if let exportURL { try? FileManager.default.removeItem(at: exportURL) }
+        exportURL = nil
+    }
+    func exportData(){clearExport();do{let url=URL.temporaryDirectory.appendingPathComponent("TapLead-export.json");try JSONEncoder().encode(store.snapshot).write(to:url,options:[.atomic,.completeFileProtection]);exportURL=url}catch{store.error=error.localizedDescription}}
 }
 struct PaywallView:View {
     @Environment(AppStore.self) private var store

@@ -51,7 +51,7 @@ struct HomeView: View {
         .background(Palette.canvas).navigationTitle("TapLead").navigationBarTitleDisplayMode(.inline)
         .refreshable { await store.synchronize() }
         .sheet(isPresented: $newLead) { LeadEditor() }
-        .sheet(isPresented: $adding) { CommitmentEditor() }
+        .sheet(isPresented: $adding) { CommitmentEditor(initialOwner: owner) }
     }
 
     private func agenda(at now: Date) -> some View {
@@ -63,7 +63,9 @@ struct HomeView: View {
                 lane(.me, title: "I owe this", count: open.filter { $0.owner == .me }.count)
                 lane(.connection, title: "Waiting on them", count: open.filter { $0.owner == .connection }.count)
             }
-            if queue.isEmpty {
+            if store.leads.isEmpty {
+                Text("Add a connection to record your first commitment.").foregroundStyle(.secondary)
+            } else if queue.isEmpty {
                 Text("No open commitments. Record an action and the note behind it.").foregroundStyle(.secondary)
             }
             ForEach(queue.prefix(3)) { record in

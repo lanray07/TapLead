@@ -1,6 +1,19 @@
 import XCTest
 
 final class CommitmentUITests: XCTestCase {
+    func testSwitchOwnerAndReviewConnection() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--demo"]
+        app.launch()
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Send the proposal")).firstMatch.waitForExistence(timeout: 5))
+        app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Waiting on them")).firstMatch.tap()
+        let meeting = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Confirm the meeting date")).firstMatch
+        XCTAssertTrue(meeting.waitForExistence(timeout: 5))
+        meeting.tap()
+        XCTAssertTrue(app.staticTexts["James Wilson"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["Sarah Chen"].exists)
+    }
+
     func testRecordAndCompletePromise() {
         let app = XCUIApplication()
         app.launchArguments = ["--demo", "--empty-promises"]

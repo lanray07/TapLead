@@ -94,6 +94,7 @@ struct CommitmentEditor: View {
     @Environment(\.dismiss) private var dismiss
     var leadID: UUID?
     var original: Commitment?
+    var initialOwner: CommitmentOwner = .me
     @State private var busy = false
     @State private var failure: String?
     @State private var reminder = false
@@ -131,6 +132,8 @@ struct CommitmentEditor: View {
         NavigationStack {
             Form {
                 if let failure { Text(verbatim: failure).foregroundStyle(.red) }
+                Text("Private records on this device. Not synced or confirmed by the other person.")
+                    .font(.caption).foregroundStyle(.secondary)
                 Section("Connection") {
                     Picker("Connection", selection: $selectedID) {
                         Text("Choose a connection").tag(UUID?.none)
@@ -168,6 +171,7 @@ struct CommitmentEditor: View {
             .onAppear {
                 guard !initialized else { return }
                 initialized = true
+                owner = initialOwner
                 selectedID = leadID
                 if let original {
                     action = original.action

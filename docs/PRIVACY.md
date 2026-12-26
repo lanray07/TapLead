@@ -2,13 +2,15 @@
 
 Last updated: 4 October 2026.
 
-TapLead helps you create a digital business card, organise professional connections and keep meeting notes. This policy describes the implementation maintained in the [TapLead repository](https://github.com/lanray07/TapLead). The cloud service is deployed on Supabase. Account entry uses native Sign in with Apple; local guest mode keeps your working data on your iPhone. Subscription purchases remain disabled during release verification. Optional on-device AI requires iOS 26, an available Apple Intelligence model, Pro access and your explicit action consent.
+TapLead helps you create a digital business card, organise professional connections and keep meeting notes. This policy describes the implementation maintained in the [TapLead repository](https://github.com/lanray07/TapLead). The cloud service is deployed on Supabase. Account entry uses native Sign in with Apple; local guest mode keeps your working data on your iPhone. Optional on-device AI requires iOS 26, an available Apple Intelligence model, Pro access and your explicit action consent.
 
 ## Information and its use
 
 - **Local cards and connections:** The app stores the profile details, connection details, tags, notes, statuses and follow-up dates you enter on your iPhone. Demo connections are labelled sample data and are not uploaded to an account.
 
-- **Account and synchronisation:** Account entry uses Sign in with Apple or local guest mode. Email/password login is disabled. For Apple accounts, the account service stores the Apple account identifier, encrypted revocation credentials, sessions, your card details and synced connections/notes. This data provides authentication, publication, synchronisation and account management. Local guest and demo data is not uploaded to an account.
+- **Account and synchronisation:** Account entry uses Sign in with Apple or local guest mode. Email/password login is disabled. For Apple accounts, the account service stores the Apple account identifier, encrypted revocation credentials, sessions, your card details and synced connections/notes. This data provides authentication, publication, synchronisation and account management. Signing in can sync your previously saved guest connections. Demo connections are discarded when you sign in.
+
+- **Private commitments** — The action, owner, deadline history, source note and completion record stay in local app storage and are included in your data export. TapLead does not send these records to your contacts or sync them to its service. Optional local reminders use generic wording. Deleting a connection on this device also deletes its commitments. Signing out or deleting the account clears the local snapshot.
 
 - **Contact details:** Cards and connections can contain names, email addresses, phone numbers, addresses, company/role information, websites and social links. Only the card fields you select for publication are included in public profiles and contact downloads. Published information can be accessed and copied by recipients of your link.
 

@@ -124,7 +124,7 @@ import TapLeadCore
         }
         persist()
     }
-    func beginLocal() { cancelCommitmentAlerts(); snapshot = AppSnapshot(); snapshot.cards = [Card()]; snapshot.selectedCardID = snapshot.cards[0].id; persist() }
+    func beginLocal() { guard !authenticated, demo || (cards.isEmpty && leads.isEmpty && commitments.isEmpty) else { return }; cancelCommitmentAlerts(); snapshot = AppSnapshot(); snapshot.cards = [Card()]; snapshot.selectedCardID = snapshot.cards[0].id; persist() }
     func signedIn(_ response: AuthResponse) async throws {
         try Keychain.set(response.token); authenticated = true
         sessionEpoch += 1
