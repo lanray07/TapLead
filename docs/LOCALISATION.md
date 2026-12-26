@@ -8,6 +8,12 @@ Run `python -X utf8 scripts/localize.py --check` to check missing strings, forma
 
 Translations are machine-assisted with targeted corrections. Catalog coverage does not establish linguistic quality. Review spoken commands, VoiceOver labels, large text and regional terminology on physical devices before release. Voice input depends on device support and permission. Typed entry remains available.
 
+## Build 1020
+
+[Signed archive](https://github.com/lanray07/TapLead/actions/runs/52007013107) and [internal TestFlight status](https://github.com/lanray07/TapLead/actions/runs/52009173947) confirmed. Both bundles contain all 44 compiled catalogs. The [final check](https://github.com/lanray07/TapLead/actions/runs/52017258631) passed 18 core tests and 10 UI tests, including logo import and removal. The unavailable-model case skipped on the available-model runner and passed on Intel. The ten-language paywall navigation test is independent of the 44-language capture suite.
+
+For device acceptance, check Settings → App language, then open Today and record a commitment by typing or dictating. Change its deadline and complete it with evidence. Check the connection history, add a corner logo, reopen the editor and remove the image. In Settings → TapLead Pro, check monthly and annual pricing, sandbox purchase, unlock and restore. Validate with VoiceOver and larger type. This is an internal test build. App Review remains outstanding.
+
 ## Historical record
 
 # TapLead app localization

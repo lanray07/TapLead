@@ -20,9 +20,9 @@
     "legacy_snapshot_decoding": "Covered by shared Swift regression test",
     "completion_requires_evidence": "Covered by shared Swift regression test",
     "connection_scoped_preparation": "Covered by shared Swift regression test",
-    "create_and_complete_ui": "Automated simulator test added; execution pending",
+    "create_and_complete_ui": "Passed on GitHub Actions run 52017258631",
     "physical_voice_and_accessibility": "Pending",
-    "live_subscription_regression": "Pending; StoreKit code unchanged"
+    "live_subscription_regression": "Local StoreKit regression passed on iPhone and iPad, run 52002261947. Live TestFlight purchase checks pending for 1020."
   },
   "localization": {
     "existing_languages": [
