@@ -22,9 +22,9 @@ function font(locale){
 }
 async function text(value,locale,width,maxHeight,size,color='#FFFFFF'){
  const [family,fontfile]=font(locale);
- for(let s=size;s>=28;s-=4){
+ for(let s=size;s>=18;s-=4){
   const {data,info}=await sharp({text:{text:`<span foreground="${color}" weight="bold">${xml(value)}</span>`,font:`${family} ${s}`,fontfile,width,align:['ar-SA','ur','he'].includes(locale)?'right':'left',rgba:true}}).png().toBuffer({resolveWithObject:true});
-  if(info.height<=maxHeight)return {input:data,width:info.width,height:info.height};
+  if(info.height<=maxHeight&&info.width<=width)return {input:data,width:info.width,height:info.height};
  }
  throw Error('Caption cannot fit: '+locale+' '+value);
 }

@@ -1,3 +1,21 @@
+# Commitments storefront
+
+[Download the artwork](https://github.com/lanray07/TapLead/releases/tag/storefront-commitments-b47145f). The ZIP contains 650 images. Each storefront has four screenshots each for iPhone (1206 × 2622), Duo inner (2007 × 2853) and Duo outer (1398 × 2034), plus one header PNG (5244 × 2950) reused for search. These are real iPhone simulator screens in localized compositions. The dimensions do not establish testing on Duo hardware.
+
+## Build and verify
+
+1. Run Localized native captures on GitHub Actions. Download the native-* artifacts under artifacts/native-run1/. Put successful retries in artifacts/native-run2/ and subsequent numbered directories. Only use captures matching the intended version.
+2. Run `python scripts/collect-store-captures.py`. This selects the most recent complete set per language. The 50 metadata variants use 44 UI languages. Norwegian uses nb on iOS.
+3. On Windows with the fonts listed in scripts/validate-store-asset-fonts.cjs, install Sharp for Node and Pillow for Python. Run `node scripts/validate-store-asset-fonts.cjs` then `node scripts/localized-store-assets.cjs`. Update the provenance in the renderer and packaging script before generating a new release. Run `python scripts/package-store-assets.py` to verify and package the export.
+4. Review the images and metadata, publish a new artwork tag and update the workflow download reference. Run store-screenshots.yml separately for screenshots and creatives. Keep the previous saved verification ledger until Apple confirms the replacement.
+5. Run store-metadata.yml in inspect-assets mode. Pass its screenshot-verification.json and the creative upload ledger to `python scripts/verify-store-screenshots.py <report> --creative-ledger <creatives.json> --output <temporary-proof>`. Replace store-screenshot-verification.json only after a clean comparison.
+
+## Review limits
+
+Public product copy is in store-localizations.json. Machine-assisted translations still need independent linguistic QA. Subscription product metadata is separate. Apple locked edits to the plan localizations and review images during this refresh. The proposed copy and replacement image are in pro-localizations.json and assets/pro-plans-redesign.png. Recheck availability before running update-pro-review again. No submission is triggered by the artwork workflows.
+
+## Historical record from October 2026
+
 # TapLead storefront localization — 10 October 2026
 
 Copy: `store-localizations.json` contains all 50 Apple storefront locales. The API's saved identifiers for newer languages include bn-BD, gu-IN, kn-IN, ml-IN, mr-IN, or-IN, pa-IN, sl-SI, ta-IN, te-IN and ur-PK. The renderer's folder names use the shorter translation keys.

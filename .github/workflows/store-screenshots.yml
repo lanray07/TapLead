@@ -32,11 +32,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p artifacts/storefront-export
-          if [ "${{ inputs.locale == 'en-GB' }}" = "true" ]; then
-            cp -r marketing/pilot/en-GB artifacts/storefront-export/
-            cp marketing/pilot/manifest.json marketing/localized-assets/manifest.json
-            exit 0
-          fi
           gh release download storefront-commitments-b47145f --repo lanray07/TapLead --pattern 'TapLead-commitments-50.zip' --dir artifacts
           python -m zipfile -e artifacts/TapLead-commitments-50.zip artifacts/storefront-export
       - name: Upload exact locale screenshots and retain matching assets

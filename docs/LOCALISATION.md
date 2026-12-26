@@ -1,3 +1,15 @@
+# Commitments release candidate
+
+The iOS app and widget share 456 catalog entries in 44 languages. The system selects the language, with English fallback. The language shortcut opens iOS Settings. Regional storefronts share native translations, including Portuguese and the English variants. Norwegian uses nb on device and no in storefront files.
+
+ar, bn, ca, cs, da, de, el, en, es, fi, fr, gu, he, hi, hr, hu, id, it, ja, kn, ko, ml, mr, ms, nb, nl, or, pa, pl, pt, ro, ru, sk, sl, sv, ta, te, th, tr, uk, ur, vi, zh-Hans, zh-Hant
+
+Run `python -X utf8 scripts/localize.py --check` to check missing strings, format arguments, app and widget parity, permission messages and Shortcuts phrases. Run the Localized native captures workflow separately from the standard test suite to check translated navigation. Store images use four real simulator screens in each language. See marketing/STOREFRONT_ASSETS.md.
+
+Translations are machine-assisted with targeted corrections. Catalog coverage does not establish linguistic quality. Review spoken commands, VoiceOver labels, large text and regional terminology on physical devices before release. Voice input depends on device support and permission. Typed entry remains available.
+
+## Historical record
+
 # TapLead app localization
 
 Updated 5 October 2026. English plus Spanish, French, German, Italian, Portuguese, Dutch, Japanese, Korean and Simplified Chinese are bundled in both the app and widget.
