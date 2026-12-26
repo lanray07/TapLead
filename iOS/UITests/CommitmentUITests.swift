@@ -23,5 +23,9 @@ final class CommitmentUITests: XCTestCase {
         evidence.typeText("Proposal delivered by email")
         app.buttons["Save"].tap()
         XCTAssertTrue(app.staticTexts["Proposal delivered by email"].waitForExistence(timeout: 5))
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Commitment-completed-with-evidence"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
     }
 }

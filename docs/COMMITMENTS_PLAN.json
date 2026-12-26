@@ -1,0 +1,40 @@
+{
+  "status": "Development increment; not release-ready or submitted",
+  "branch": "codex/meeting-commitments",
+  "product_hypothesis": "Independent consultants benefit from retaining the context and completion evidence of promises made during professional meetings.",
+  "market_validation": "Unverified. No independent customer interviews or external beta feedback have been collected.",
+  "current_increment": [
+    "Open commitments from Home or a connection",
+    "Record the action, responsible party, deadline and supporting note",
+    "Review a due-date-sorted list before the next conversation",
+    "Record completion with mandatory evidence and a timestamp",
+    "Keep records in the existing protected local snapshot and data export",
+    "Remove associated records on connection deletion; clear snapshot on account deletion/sign-out",
+    "Reuse reviewed on-device speech input, with typed input as the fallback"
+  ],
+  "privacy_boundary": "Private user-authored records on this device only. No recipient confirmation, sharing, automatic messages or cloud sync.",
+  "acceptance": {
+    "legacy_snapshot_decoding": "Covered by shared Swift regression test",
+    "completion_requires_evidence": "Covered by shared Swift regression test",
+    "connection_scoped_preparation": "Covered by shared Swift regression test",
+    "create_and_complete_ui": "Automated simulator test added; execution pending",
+    "physical_voice_and_accessibility": "Pending",
+    "live_subscription_regression": "Pending; StoreKit code unchanged"
+  },
+  "localization": {
+    "existing_languages": ["en", "fr", "es", "de", "it", "pt", "nl", "ja", "ko", "zh-Hans"],
+    "new_strings": 19,
+    "translation_method": "Machine-assisted; human review pending",
+    "release_gaps": ["Brazilian Portuguese locale verification", "Polish", "Arabic and RTL", "Hindi", "Traditional Chinese", "Turkish", "Indonesian", "Swedish", "Manual language selection", "Long-text and VoiceOver checks"]
+  },
+  "next_milestones": [
+    "Validate the proposed workflow with independent consultants; retain actual observations and consented feedback",
+    "Refine commitment correction, rescheduling, reminders and preparation from observed needs",
+    "Implement account-bound cloud sync with migration and cross-device conflict tests if validated",
+    "Complete priority languages, RTL and accessible layouts",
+    "Redesign the primary experience around the validated commitment workflow",
+    "Capture real localized screens and update truthful store positioning",
+    "Complete device, privacy and monetization acceptance before a new review submission"
+  ],
+  "app_review": "Existing rejection remains unresolved. This increment does not establish compliance with 4.3 or guarantee approval. Do not resubmit the unchanged reviewed build."
+}
