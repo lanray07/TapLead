@@ -21,7 +21,7 @@ def token():
     unsigned=h+b'.'+p;r,s=utils.decode_dss_signature(key.sign(unsigned,ec.ECDSA(hashes.SHA256())))
     return (unsigned+b'.'+encode(r.to_bytes(32,'big')+s.to_bytes(32,'big'))).decode()
 def api(path,method='GET',data=None):
-    assert path.startswith('/v1/'), 'Unexpected API destination'
+    assert path.startswith(('/v1/', '/v2/appAvailabilities/')), 'Unexpected API destination'
     for attempt in range(4):
         req=urllib.request.Request(BASE+path,data=json.dumps(data).encode() if data else None,method=method,headers={'Authorization':'Bearer '+token(),'Content-Type':'application/json'})
         try:

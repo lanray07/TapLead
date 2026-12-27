@@ -81,6 +81,15 @@ assert any(v['type']=='preReleaseVersions' and v['attributes']['version']=='1.0.
 assert a['version']=='1020' and a['processingState']=='VALID' and not a['expired'] and a['usesNonExemptEncryption'] is False
 version=version_info()
 assert version['attributes']['versionString']=='1.0.0' and version['attributes']['releaseType']=='MANUAL'
+def territory_status():
+    key=api('/v1/apps/'+APP+'/appAvailabilityV2')['data']['id']
+    rows=listing('/v2/appAvailabilities/'+key+'/territoryAvailabilities?include=territory&limit=200')
+    result={row['relationships']['territory']['data']['id']:row for row in rows}
+    assert len(result)==len(rows) and 'CHN' in result
+    print('Availability',len(result),sum(bool(r['attributes']['available']) for r in rows),'CHN',result['CHN']['attributes'],flush=True)
+    return result
+before=territory_status()
+raise SystemExit(0)
 current=items()
 state=review()['state']
 print('Before',state,version['attributes']['appStoreState'])
