@@ -89,7 +89,6 @@ def territory_status():
     print('Availability',len(result),sum(bool(r['attributes']['available']) for r in rows),'CHN',result['CHN']['attributes'],flush=True)
     return result
 before=territory_status()
-raise SystemExit(0)
 current=items()
 state=review()['state']
 print('Before',state,version['attributes']['appStoreState'])
@@ -99,7 +98,7 @@ if state in ('UNRESOLVED_ISSUES','READY_FOR_REVIEW'):
         patch('appStoreVersions',VERSION,relationships={'build':{'data':{'type':'builds','id':BUILD}}})
     assert version_info()['relationships']['build']['data']['id']==BUILD
     print('Selected 1020')
-    if detail()['attributes']['notes']!=notes:
+    if detail()['attributes']['notes'].strip()!=notes.strip():
         assert detail()['attributes']['notes'].startswith('Build 1016')
         patch('appStoreReviewDetails',detail()['id'],attributes={'notes':notes})
     assert detail()['attributes']['notes'].strip()==notes.strip()
