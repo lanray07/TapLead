@@ -103,6 +103,20 @@ if state in ('UNRESOLVED_ISSUES','READY_FOR_REVIEW'):
         patch('appStoreReviewDetails',detail()['id'],attributes={'notes':notes})
     assert detail()['attributes']['notes'].strip()==notes.strip()
     print('Verified redesign review notes')
+    def others(rows):
+        return {k:(v['id'],v['attributes']['available']) for k,v in rows.items() if k!='CHN'}
+    assert len(others(before))==174 and all(flag for _,flag in others(before).values())
+    china=before['CHN']
+    assert china['type']=='territoryAvailabilities'
+    if china['attributes']['available']:
+        patch('territoryAvailabilities',china['id'],attributes={'available':False})
+    for _ in range(12):
+        after=territory_status()
+        assert others(before)==others(after)
+        if after['CHN']['attributes']['available'] is False:break
+        time.sleep(5)
+    assert after['CHN']['attributes']['available'] is False
+    print('Verified mainland China excluded and 174 other territories unchanged',flush=True)
     if items()[VERSION]['attributes']['state']=='REJECTED':
         patch('reviewSubmissionItems',current[VERSION]['id'],attributes={'resolved':True})
     for _ in range(20):
@@ -122,6 +136,8 @@ for _ in range(30):
 assert result['state'] in ('WAITING_FOR_REVIEW','IN_REVIEW')
 assert version_info()['relationships']['build']['data']['id']==BUILD and version_info()['attributes']['releaseType']=='MANUAL'
 assert detail()['attributes']['notes'].strip()==notes.strip()
+final=territory_status()
+assert {k for k,v in final.items() if not v['attributes']['available']}=={'CHN'} and len(final)==175
 report.update(submission_id=SUB,state=result['state'],submitted_date=result['submittedDate'],release_type='MANUAL',items={k:v['attributes']['state'] for k,v in items().items()})
 save()
 print('Confirmed',report)
