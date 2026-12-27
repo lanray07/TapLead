@@ -30,6 +30,8 @@ def api(path,method='GET',data=None):
             # A repeated POST can create a second resource after an ambiguous response.
             if method!='POST' and e.code in [429,500,502,503,504] and attempt<3:time.sleep(2**attempt);continue
             details=json.loads(e.read()).get('errors',[])
+            if path.startswith('/v1/reviewSubmission'):
+                print('Review diagnostics',json.dumps(details,ensure_ascii=False)[:5000])
             raise RuntimeError(f'{method} {path.split("?")[0]} HTTP {e.code}: '+ '; '.join(x.get('detail',x.get('title','Error')) for x in details)) from None
 def listing(path):
     result=[]
